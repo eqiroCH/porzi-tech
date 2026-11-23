@@ -3,11 +3,10 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import { CtaBand, Overline, PageHeader } from '../components/ui'
 
 /**
- * Portrait of Fabio Porzi. The photo is still to come ("FP (Foto)" in the brief):
- * until then the hexagon shows his initials. To add it, put the file in /public/media
- * and set PORTRAIT to its path.
+ * Portrait of Fabio Porzi (sent 11.11.2026, cropped to the hexagon ratio).
+ * Set PORTRAIT to null to fall back to his initials.
  */
-const PORTRAIT: string | null = null
+const PORTRAIT: string | null = '/media/fabio-porzi.webp'
 
 function Portrait() {
   const { c } = useLang()
@@ -15,7 +14,7 @@ function Portrait() {
     return (
       <div className="hex">
         <div data-shutter className="h-full w-full">
-          <img src={PORTRAIT} alt={c.about.name} loading="lazy" decoding="async" style={{ objectPosition: '50% 25%' }} />
+          <img src={PORTRAIT} alt={c.about.name} loading="lazy" decoding="async" style={{ objectPosition: '50% 40%' }} />
         </div>
       </div>
     )

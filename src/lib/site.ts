@@ -53,7 +53,7 @@ export const officeHours = [
  * AGB: set to the PDF path (e.g. '/agb-porzi-tech.pdf', placed in /public) once the client sends it.
  * The footer shows the AGB link only when this is set.
  */
-export const agbUrl: string | null = null
+export const agbUrl: string | null = '/agb-porzi-tech.pdf'
 
 export type ServiceSlug = 'automation' | 'anlagenservice' | 'schweisstechnik'
 
