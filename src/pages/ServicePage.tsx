@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useLang } from '../lib/i18n'
 import { servicePaths, type ServiceSlug } from '../lib/site'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { Arrow, CtaBand, HexPicture, Overline, PageHeader, Steps } from '../components/ui'
+import { Arrow, CtaBand, Gallery, HexPicture, Overline, PageHeader, Steps } from '../components/ui'
 
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { c, lang } = useLang()
@@ -40,6 +40,8 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </ol>
         </div>
       </section>
+
+      <Gallery title={c.servicePage.gallery} items={s.gallery} />
 
       {/* Industries, where the brief names them */}
       {s.industries.length > 0 && (

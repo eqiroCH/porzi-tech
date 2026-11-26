@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useLang } from '../lib/i18n'
 import { servicePaths } from '../lib/site'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { CtaBand, HexPicture, Overline, Steps, TextLink, Arrow } from '../components/ui'
+import { CtaBand, HexClip, HexPicture, Overline, Steps, TextLink, Arrow } from '../components/ui'
 
 function Hero() {
   const { c } = useLang()
@@ -26,11 +26,11 @@ function Hero() {
           </div>
         </div>
 
-        {/* Two hexagons, set as in a honeycomb: the controller, and the wiring behind it */}
+        {/* Two hexagons, set as in a honeycomb: a control cabinet, and a welding gantry at work */}
         <div className="col-span-12 sm:col-span-10 sm:col-start-2 lg:col-span-6 lg:col-start-7">
           <div className="relative aspect-[1.37]">
-            <HexPicture pic="s71500" eager drift className="!absolute left-0 top-0 w-[55.5%]" />
-            <HexPicture pic="klemmen" eager delay={2} className="!absolute left-[44.5%] top-[34.5%] w-[55.5%]" />
+            <HexPicture pic="schaltschrank" eager drift className="!absolute left-0 top-0 w-[55.5%]" />
+            <HexClip clip="schweissportal" eager delay={2} className="!absolute left-[44.5%] top-[34.5%] w-[55.5%]" />
           </div>
         </div>
       </div>

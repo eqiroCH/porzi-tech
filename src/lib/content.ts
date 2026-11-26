@@ -1,4 +1,4 @@
-import type { PictureKey, ServiceSlug } from './site'
+import type { ClipKey, PictureKey, ServiceSlug } from './site'
 
 /**
  * All wording on the site, in German and English.
@@ -20,6 +20,17 @@ export interface ServiceItem {
   aka?: string
 }
 
+/**
+ * One tile in a service page's "Aus der Praxis" mosaic.
+ * size: tall = left column over two rows, wide = full right column, narrow/medium = share a right-hand row (3 + 4 columns).
+ */
+export interface GalleryItem {
+  pic?: PictureKey
+  clip?: ClipKey
+  caption: string
+  size: 'tall' | 'wide' | 'narrow' | 'medium'
+}
+
 export interface ServiceCopy {
   slug: ServiceSlug
   navLabel: string
@@ -30,6 +41,7 @@ export interface ServiceCopy {
   intro: string
   picture: PictureKey
   items: ServiceItem[]
+  gallery: GalleryItem[]
   industries: string[]
   meta: Meta
 }
@@ -50,6 +62,7 @@ export interface Content {
   }
   nav: { about: string; contact: string }
   alts: Record<PictureKey, string>
+  clipAlts: Record<ClipKey, string>
   home: {
     meta: Meta
     eyebrow: string
@@ -67,7 +80,7 @@ export interface Content {
     historyLink: string
   }
   services: ServiceCopy[]
-  servicePage: { scope: string; industries: string }
+  servicePage: { scope: string; industries: string; gallery: string }
   steps: { title: string; items: { title: string; text: string }[] }
   cta: { title: string; text: string }
   status: {
@@ -132,10 +145,18 @@ const de: Content = {
   },
   nav: { about: 'Über uns', contact: 'Kontakt' },
   alts: {
-    pg730: 'Siemens Programmiergerät PG 730 für Simatic S5',
-    s71500: 'Siemens Simatic S7-1500 in einem Steuerungsschrank',
-    klemmen: 'Verdrahtete Reihenklemmen in einem Schaltschrank',
-    tig: 'TIG-Schweissbrenner mit hellem Lichtbogen an einer Blechnaht',
+    schaltschrank: 'Offener Steuerungsschrank mit Siemens-SPS, Frequenzumrichter und Reihenklemmen',
+    bedienoberflaeche: 'Tablet mit Prozessvisualisierung: Anlagenschema mit Strängen und Ventilen',
+    bedienpanel: 'Bedienpanel mit Touchscreen an einer Produktionsanlage',
+    engspaltNah: 'TIG-Engspaltbrenner in der Schweissfuge eines Gasturbinen-Rotors',
+    engspaltbrenner: 'Vier TIG-Engspaltschweissbrenner aus eigener Herstellung',
+    rotorschweissen: 'Engspaltbrenner beim Rotorschweissen einer Gasturbine',
+    schweissportal: 'MSG-Schweissportal von Flex-Control in einer Fertigungshalle',
+    demoturm: 'Demoturm mit Rohrleitungen, Ventilen und Behältern',
+  },
+  clipAlts: {
+    schweissportal: 'Video: Ein Schweissportal zieht eine MSG-Naht, der Lichtbogen leuchtet türkis',
+    rotorschweissen: 'Video: Ein Mitarbeiter in Porzi-Tech-Jacke kontrolliert mit Schweissschild das TIG-Engspaltschweissen eines Gasturbinen-Rotors',
   },
   home: {
     meta: {
@@ -167,13 +188,18 @@ const de: Content = {
       lead: 'Steuerungen für Produktionsanlagen: geplant, programmiert, gebaut, montiert und vor Ort in Betrieb genommen.',
       intro:
         'Steuerungen auf Siemens S7 und, wo sie noch läuft, auf S5. Normgerecht dokumentiert, bei Ihnen vor Ort montiert und in Betrieb genommen.',
-      picture: 's71500',
+      picture: 'bedienoberflaeche',
       items: [
         { title: 'Elektroschema', text: 'Dokumentation nach aktuellen EN-Normen, so gezeichnet, dass auch in zehn Jahren jemand damit arbeiten kann.' },
         { title: 'SPS-Programmierung', text: 'Software für Siemens S7 und S5: stabil, wartbar und für die Leute geschrieben, die an der Anlage stehen.' },
         { title: 'Steuerungsschränke', text: 'Normgerecht verdrahtet, geprüft und vollständig dokumentiert, bereit für den Einbau vor Ort.' },
         { title: 'Montage & Installation vor Ort', text: 'Wir montieren und installieren die Steuerung direkt in Ihrem Betrieb, sauber verlegt und beschriftet.' },
         { title: 'Inbetriebnahme', text: 'Inbetriebnahme, Optimierung und Schulung bei Ihnen vor Ort, bis die Anlage läuft.' },
+      ],
+      gallery: [
+        { pic: 'schaltschrank', size: 'tall', caption: 'Steuerungsschrank einer Produktionsanlage in der Lebensmittelindustrie' },
+        { pic: 'bedienoberflaeche', size: 'wide', caption: 'Prozessvisualisierung auf dem Tablet' },
+        { pic: 'demoturm', size: 'wide', caption: 'Demoturm mit Steuerung und Visualisierung aus einer Hand' },
       ],
       industries: ['Wasseraufbereitung für Schwimmbäder', 'Lebensmittelindustrie', 'Transport- und Förderanlagen', 'Sonderanlagen'],
       meta: {
@@ -189,7 +215,7 @@ const de: Content = {
       lead: 'Anlagenservice mit kurzen Ausfallzeiten, für Betriebe, die sich keinen Stillstand leisten können.',
       intro:
         'Wenn eine Anlage steht, zählt jede Stunde. Revisionen, schnelle Störungsbehebung, Umbauten und Retrofit halten sie verfügbar und sparsam.',
-      picture: 'pg730',
+      picture: 'bedienpanel',
       items: [
         { title: 'Revisionen', text: 'Regelmässige Überprüfung und Wartung für eine lange Lebensdauer und hohe Verfügbarkeit.' },
         { title: 'Störungsreparaturen', text: 'Fehler finden und beheben, mit kurzer Reaktionszeit und direkter Kommunikation.' },
@@ -197,6 +223,7 @@ const de: Content = {
         { title: 'Energieeffizienz-Optimierung', text: 'Wir prüfen, wo Ihre Anlage unnötig Energie braucht, und passen Steuerung und Abläufe an.' },
         { title: 'Montagen', text: 'Fachgerechte Montage und Installation von Anlagenteilen und Steuerungseinheiten.' },
       ],
+      gallery: [],
       industries: [],
       meta: {
         title: 'Anlagenservice, Retrofit & Energieeffizienz | Porzi Tech GmbH',
@@ -211,13 +238,19 @@ const de: Content = {
       lead: 'Sonderanlagenbau für Schweissmechanisierung und Automatisierung, und TIG-Engspaltschweissbrenner aus eigener Herstellung.',
       intro:
         'Sonderanlagenbau für Schweissmechanisierung und Automatisierung. Herstellung von TIG-Engspaltschweissbrennern für das Rotorschweissen von Gasturbinen.',
-      picture: 'tig',
+      picture: 'engspaltNah',
       items: [
         { title: 'Planung & Projektierung', text: 'Vom Pflichtenheft bis zum Konzept: Wir legen die Anlage so aus, dass sie zu Ihrem Werkstück und Ihrem Prozess passt.' },
         { title: 'Montage & Inbetriebnahme', text: 'Aufbau, Verdrahtung und Inbetriebnahme der Anlage, bis die erste Naht sitzt.' },
         { title: 'Umbauten & Retrofit', text: 'Bestehende Schweissanlagen erweitern, modernisieren und mit neuer Steuerung ausrüsten.' },
         { title: 'Reparaturen & Service', text: 'Wartung und Reparatur von Schweissanlagen, damit die Produktion weiterläuft.' },
         { title: 'TIG-Engspaltschweissbrenner', aka: 'Narrow Gap TIG welding torch', text: 'Eigene Herstellung von TIG-Engspaltbrennern für das Rotorschweissen von Gasturbinen.' },
+      ],
+      gallery: [
+        { clip: 'rotorschweissen', size: 'tall', caption: 'TIG-Engspaltschweissen eines Gasturbinen-Rotors' },
+        { pic: 'engspaltbrenner', size: 'wide', caption: 'TIG-Engspaltschweissbrenner aus eigener Herstellung' },
+        { pic: 'rotorschweissen', size: 'narrow', caption: 'Engspaltbrenner im Einsatz' },
+        { pic: 'schweissportal', size: 'medium', caption: 'MSG-Schweissportal für den Fahrzeugbau' },
       ],
       industries: [
         'MSG-Schweissportale für Fahrzeugbau & Hebebühnen',
@@ -231,7 +264,7 @@ const de: Content = {
       },
     },
   ],
-  servicePage: { scope: 'Leistungen', industries: 'Branchen' },
+  servicePage: { scope: 'Leistungen', industries: 'Branchen', gallery: 'Aus der Praxis' },
   steps: {
     title: 'So arbeiten wir',
     items: [
@@ -337,10 +370,18 @@ const en: Content = {
   },
   nav: { about: 'About us', contact: 'Contact' },
   alts: {
-    pg730: 'Siemens PG 730 programming device for Simatic S5',
-    s71500: 'Siemens Simatic S7-1500 in a control cabinet',
-    klemmen: 'Wired terminal blocks in a control cabinet',
-    tig: 'TIG welding torch with a bright arc on a sheet-metal seam',
+    schaltschrank: 'Open control cabinet with Siemens PLC, frequency converter and terminal blocks',
+    bedienoberflaeche: 'Tablet showing a process visualisation: plant diagram with lines and valves',
+    bedienpanel: 'Touchscreen operator panel on a production line',
+    engspaltNah: 'Narrow gap TIG torch in the weld groove of a gas turbine rotor',
+    engspaltbrenner: 'Four narrow gap TIG welding torches of our own manufacture',
+    rotorschweissen: 'Narrow gap torches welding a gas turbine rotor',
+    schweissportal: 'Flex-Control MAG welding gantry in a production hall',
+    demoturm: 'Demonstration tower with pipework, valves and tanks',
+  },
+  clipAlts: {
+    schweissportal: 'Video: a welding gantry laying a MAG seam, the arc glowing turquoise',
+    rotorschweissen: 'Video: a Porzi Tech technician with a welding shield watching narrow gap TIG welding on a gas turbine rotor',
   },
   home: {
     meta: {
@@ -372,13 +413,18 @@ const en: Content = {
       lead: 'Control systems for production plants: designed, programmed, built, installed and commissioned on site.',
       intro:
         'Control systems on Siemens S7 and, where it is still running, on S5. Documented to current standards, installed and commissioned at your site.',
-      picture: 's71500',
+      picture: 'bedienoberflaeche',
       items: [
         { title: 'Electrical schematics', text: 'Documentation to current EN standards, drawn so that someone can still work with it in ten years.' },
         { title: 'PLC programming', text: 'Software for Siemens S7 and S5: stable, maintainable and written for the people who operate the plant.' },
         { title: 'Control cabinets', text: 'Wired to standard, tested and fully documented, ready for installation on site.' },
         { title: 'On-site installation', text: 'We mount and install the control system directly at your plant, cleanly routed and labelled.' },
         { title: 'Commissioning', text: 'Commissioning, optimisation and training at your site, until the plant is running.' },
+      ],
+      gallery: [
+        { pic: 'schaltschrank', size: 'tall', caption: 'Control cabinet for a production line in the food industry' },
+        { pic: 'bedienoberflaeche', size: 'wide', caption: 'Process visualisation on a tablet' },
+        { pic: 'demoturm', size: 'wide', caption: 'Demonstration tower: controls and visualisation from a single source' },
       ],
       industries: ['Water treatment for swimming pools', 'Food industry', 'Transport and conveyor systems', 'Special-purpose machines'],
       meta: {
@@ -394,7 +440,7 @@ const en: Content = {
       lead: 'Plant service with short downtimes, for operations that cannot afford a standstill.',
       intro:
         'When a plant stops, every hour counts. Overhauls, fast troubleshooting, modifications and retrofits keep it available and efficient.',
-      picture: 'pg730',
+      picture: 'bedienpanel',
       items: [
         { title: 'Overhauls', text: 'Regular inspection and maintenance for a long service life and high availability.' },
         { title: 'Breakdown repairs', text: 'Finding and fixing faults, with short response times and direct communication.' },
@@ -402,6 +448,7 @@ const en: Content = {
         { title: 'Energy efficiency optimisation', text: 'We check where your plant uses energy it does not need and adapt the controls and sequences.' },
         { title: 'Installation', text: 'Professional installation of plant components and control units.' },
       ],
+      gallery: [],
       industries: [],
       meta: {
         title: 'Plant Service, Retrofit & Energy Efficiency | Porzi Tech GmbH',
@@ -416,13 +463,19 @@ const en: Content = {
       lead: 'Special-purpose machines for mechanised and automated welding, and narrow gap TIG welding torches of our own manufacture.',
       intro:
         'Special-purpose machine building for mechanised and automated welding. Manufacture of narrow gap TIG welding torches for gas turbine rotor welding.',
-      picture: 'tig',
+      picture: 'engspaltNah',
       items: [
         { title: 'Planning & engineering', text: 'From the specification to the concept: we design the machine to fit your workpiece and your process.' },
         { title: 'Installation & commissioning', text: 'Assembly, wiring and commissioning of the machine, until the first seam is right.' },
         { title: 'Modifications & retrofit', text: 'Extending and modernising existing welding machines and fitting them with new controls.' },
         { title: 'Repairs & service', text: 'Maintenance and repair of welding machines, so production keeps going.' },
         { title: 'Narrow gap TIG welding torch', aka: 'TIG-Engspaltschweissbrenner', text: 'Our own narrow gap TIG torches for gas turbine rotor welding.' },
+      ],
+      gallery: [
+        { clip: 'rotorschweissen', size: 'tall', caption: 'Narrow gap TIG welding of a gas turbine rotor' },
+        { pic: 'engspaltbrenner', size: 'wide', caption: 'Narrow gap TIG welding torches of our own manufacture' },
+        { pic: 'rotorschweissen', size: 'narrow', caption: 'Narrow gap torches at work' },
+        { pic: 'schweissportal', size: 'medium', caption: 'MAG welding gantry for vehicle construction' },
       ],
       industries: [
         'MAG/MIG welding gantries for vehicle construction & vehicle lifts',
@@ -436,7 +489,7 @@ const en: Content = {
       },
     },
   ],
-  servicePage: { scope: 'Services', industries: 'Industries' },
+  servicePage: { scope: 'Services', industries: 'Industries', gallery: 'In practice' },
   steps: {
     title: 'How we work',
     items: [

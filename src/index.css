@@ -137,7 +137,8 @@ p { text-wrap: pretty; }
   aspect-ratio: 7 / 6;
   overflow: hidden;
 }
-.hex img {
+.hex img,
+.hex video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -241,12 +242,14 @@ p { text-wrap: pretty; }
     transition: clip-path 1100ms var(--ease-in-out);
     transition-delay: calc(var(--d, 0) * 80ms);
   }
-  .js [data-shutter] img {
+  .js [data-shutter] img,
+  .js [data-shutter] video {
     transform: scale(1.12);
     transition: transform 1500ms var(--ease-soft);
   }
   .js [data-shutter].is-in { clip-path: inset(0); }
-  .js [data-shutter].is-in img { transform: none; }
+  .js [data-shutter].is-in img,
+  .js [data-shutter].is-in video { transform: none; }
 
   /* One moving picture: a slow drift */
   @keyframes drift {

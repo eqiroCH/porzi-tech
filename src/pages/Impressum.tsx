@@ -2,22 +2,7 @@ import { PageHeader } from '../components/ui'
 import { LegalContent, LegalBlock, LegalLink } from '../components/LegalContent'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useLang } from '../lib/i18n'
-import { contact, pictureCredits } from '../lib/site'
-
-function Credits({ intro }: { intro: string }) {
-  return (
-    <>
-      <p>{intro}</p>
-      <ul className="space-y-1.5 text-small">
-        {pictureCredits.map((p) => (
-          <li key={p.href}>
-            {p.what}: <LegalLink href={p.href}>{p.who}</LegalLink>, {p.licence}
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
+import { contact } from '../lib/site'
 
 const address = (
   <p>
@@ -63,7 +48,7 @@ export default function Impressum() {
             </p>
           </LegalBlock>
           <LegalBlock title="Picture credits">
-            <Credits intro="Some pictures on this website come from Wikimedia Commons:" />
+            <p>All pictures and videos: Porzi Tech GmbH.</p>
           </LegalBlock>
         </LegalContent>
       </>
@@ -98,7 +83,7 @@ export default function Impressum() {
           </p>
         </LegalBlock>
         <LegalBlock title="Bildnachweis">
-          <Credits intro="Einige Bilder dieser Website stammen von Wikimedia Commons:" />
+          <p>Alle Bilder und Videos: Porzi Tech GmbH.</p>
         </LegalBlock>
       </LegalContent>
     </>

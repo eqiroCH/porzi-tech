@@ -9,24 +9,35 @@ export interface Picture {
 }
 
 export const pictures = {
-  pg730: { src: '/media/s5-programmiergeraet.webp', width: 1400, height: 1050, focus: '45% 50%' },
-  s71500: { src: '/media/simatic-s7-1500.webp', width: 1400, height: 1050, focus: '30% 55%' },
-  klemmen: { src: '/media/reihenklemmen.webp', width: 1400, height: 1050, focus: '55% 35%' },
-  tig: { src: '/media/wig-schweissen.webp', width: 1400, height: 1050, focus: '45% 55%' },
+  schaltschrank: { src: '/media/schaltschrank.webp', width: 1400, height: 1050, focus: '40% 45%' },
+  bedienoberflaeche: { src: '/media/bedienoberflaeche.webp', width: 1400, height: 1050, focus: '50% 50%' },
+  bedienpanel: { src: '/media/bedienpanel.webp', width: 1050, height: 1400, focus: '45% 32%' },
+  engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1400, height: 1050, focus: '55% 45%' },
+  engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
+  rotorschweissen: { src: '/media/rotorschweissen.webp', width: 1050, height: 1400, focus: '40% 45%' },
+  schweissportal: { src: '/media/schweissportal.webp', width: 1400, height: 1050, focus: '45% 50%' },
+  demoturm: { src: '/media/demoturm.webp', width: 1400, height: 1050, focus: '50% 40%' },
 } satisfies Record<string, Picture>
 
 export type PictureKey = keyof typeof pictures
 
-/**
- * Stand-in pictures from Wikimedia Commons, until Porzi Tech's own photos arrive.
- * Listed in the Impressum under "Bildnachweis".
- */
-export const pictureCredits = [
-  { what: 'Simatic S5 PG 730', who: 'Palatinatian', licence: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:Siemens_Simatic_S5_PG_730.jpg' },
-  { what: 'Simatic S7-1500', who: 'Palatinatian', licence: 'CC BY 3.0', href: 'https://commons.wikimedia.org/wiki/File:S71500.JPG' },
-  { what: 'Reihenklemmen', who: 'tony_duell', licence: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Cabinet_Terminal_Block.jpg' },
-  { what: 'TIG-Schweissen', who: 'Mak04', licence: 'Public Domain', href: 'https://commons.wikimedia.org/wiki/File:TIG_welding.jpg' },
-]
+export interface Clip {
+  webm: string
+  mp4: string
+  poster: string
+  width: number
+  height: number
+}
+
+/** Short muted loops from Porzi Tech's own footage (WeTransfer, 26.11.2026). */
+export const clips = {
+  /** MSG welding gantry, 11 s, crossfaded so the loop has no seam */
+  schweissportal: { webm: '/media/schweissportal-loop.webm', mp4: '/media/schweissportal-loop.mp4', poster: '/media/schweissportal-loop-poster.webp', width: 840, height: 720 },
+  /** Narrow gap TIG welding of a gas turbine rotor, 10 s, portrait */
+  rotorschweissen: { webm: '/media/rotorschweissen.webm', mp4: '/media/rotorschweissen.mp4', poster: '/media/rotorschweissen-poster.webp', width: 540, height: 960 },
+} satisfies Record<string, Clip>
+
+export type ClipKey = keyof typeof clips
 
 export const contact = {
   company: 'Porzi Tech GmbH',

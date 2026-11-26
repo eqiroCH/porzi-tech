@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { pictures, contact, type PictureKey } from '../lib/site'
+import { pictures, clips, contact, type ClipKey, type PictureKey } from '../lib/site'
+import type { GalleryItem } from '../lib/content'
 import { useLang } from '../lib/i18n'
 import { useOpenStatus } from '../hooks/useOpenStatus'
 
@@ -36,6 +37,111 @@ export function HexPicture({
         />
       </div>
     </div>
+  )
+}
+
+/**
+ * A short muted loop. It plays only while on screen, and never for people who
+ * ask for reduced motion: they see the poster frame instead.
+ */
+export function LoopVideo({ clip, className = '', eager = false }: { clip: ClipKey; className?: string; eager?: boolean }) {
+  const { c } = useLang()
+  const v = clips[clip]
+  const ref = useRef<HTMLVideoElement>(null)
+  const [still] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || still) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {})
+        else el.pause()
+      },
+      { threshold: 0.15 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [still])
+
+  return (
+    <video
+      ref={ref}
+      className={className}
+      width={v.width}
+      height={v.height}
+      poster={v.poster}
+      muted
+      loop
+      playsInline
+      preload={eager ? 'auto' : 'metadata'}
+      aria-label={c.clipAlts[clip]}
+      role="img"
+      disablePictureInPicture
+    >
+      <source src={v.webm} type="video/webm" />
+      <source src={v.mp4} type="video/mp4" />
+    </video>
+  )
+}
+
+/** A video loop inside the Porzi Tech hexagon. */
+export function HexClip({ clip, className = '', eager = false, delay = 0 }: { clip: ClipKey; className?: string; eager?: boolean; delay?: number }) {
+  return (
+    <div className={`hex ${className}`}>
+      <div data-shutter className="h-full w-full" style={{ ['--d' as string]: delay }}>
+        <LoopVideo clip={clip} eager={eager} />
+      </div>
+    </div>
+  )
+}
+
+const tileSize: Record<GalleryItem['size'], string> = {
+  tall: 'aspect-[3/4] md:aspect-auto md:col-span-5 md:row-span-2',
+  wide: 'aspect-[4/3] md:aspect-auto md:col-span-7',
+  narrow: 'aspect-[4/3] md:aspect-auto md:col-span-3',
+  medium: 'aspect-[4/3] md:aspect-auto md:col-span-4',
+}
+
+/** Mosaic of the client's own photos and footage, captions laid over the bottom edge. */
+export function Gallery({ title, items }: { title: string; items: GalleryItem[] }) {
+  const { c } = useLang()
+  if (items.length === 0) return null
+  return (
+    <section className="on-night bg-night py-[var(--section)] text-on-night">
+      <div className="frame">
+        <div data-reveal>
+          <Overline tone="dark">{title}</Overline>
+        </div>
+        <ul className="mt-4 grid gap-[3px] md:auto-rows-[clamp(15rem,9rem+11vw,24rem)] md:grid-cols-12">
+          {items.map((it, i) => {
+            const p = it.pic ? pictures[it.pic] : null
+            return (
+              <li key={i} data-reveal style={{ ['--d' as string]: i }} className={`tile group relative overflow-hidden bg-night-2 ${tileSize[it.size]}`}>
+                {it.clip ? (
+                  <LoopVideo clip={it.clip} className="absolute inset-0 h-full w-full object-cover" />
+                ) : p ? (
+                  <img
+                    src={p.src}
+                    width={p.width}
+                    height={p.height}
+                    alt={c.alts[it.pic!]}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                    style={{ objectPosition: p.focus }}
+                  />
+                ) : null}
+                <p className="absolute inset-x-0 bottom-0 flex items-baseline gap-2.5 bg-gradient-to-t from-night/90 via-night/55 to-transparent px-5 pb-4 pt-14 font-display text-small font-medium text-on-night md:px-6 md:pb-5">
+                  <span className="hex-dot text-accent-pale" aria-hidden />
+                  {it.caption}
+                </p>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
   )
 }
 
