@@ -14,7 +14,8 @@ export const pictures = {
   bedienpanel: { src: '/media/bedienpanel.webp', width: 1050, height: 1400, focus: '45% 32%' },
   engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1400, height: 1050, focus: '55% 45%' },
   engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
-  rotorschweissen: { src: '/media/rotorschweissen.webp', width: 1050, height: 1400, focus: '40% 45%' },
+  rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1400, height: 1050, focus: '50% 42%' },
+  rotorBrenner: { src: '/media/rotor-brenner.webp', width: 1050, height: 1400, focus: '30% 55%' },
   schweissportal: { src: '/media/schweissportal.webp', width: 1400, height: 1050, focus: '45% 50%' },
   demoturm: { src: '/media/demoturm.webp', width: 1400, height: 1050, focus: '50% 40%' },
 } satisfies Record<string, Picture>
@@ -33,9 +34,19 @@ export interface Clip {
 export const clips = {
   /** MSG welding gantry, 11 s, crossfaded so the loop has no seam */
   schweissportal: { webm: '/media/schweissportal-loop.webm', mp4: '/media/schweissportal-loop.mp4', poster: '/media/schweissportal-loop-poster.webp', width: 840, height: 720 },
-  /** Narrow gap TIG welding of a gas turbine rotor, 10 s, portrait */
+  /** Narrow gap TIG welding of a gas turbine rotor, team in Porzi Tech jackets, portrait */
   rotorschweissen: { webm: '/media/rotorschweissen.webm', mp4: '/media/rotorschweissen.mp4', poster: '/media/rotorschweissen-poster.webp', width: 540, height: 960 },
+  /** Laser seam tracking sensor running along a seam on a welding gantry, portrait */
+  lasersensor: { webm: '/media/lasersensor.webm', mp4: '/media/lasersensor.mp4', poster: '/media/lasersensor-poster.webp', width: 540, height: 960 },
+  /** Glowing gas turbine rotor between two narrow gap arcs, slowed to 60 %, portrait (the source is only 480 px wide) */
+  rotorGlut: { webm: '/media/rotor-glut.webm', mp4: '/media/rotor-glut.mp4', poster: '/media/rotor-glut-poster.webp', width: 480, height: 848 },
 } satisfies Record<string, Clip>
+
+/** CAD rendering of the narrow gap torch, cut out of Porzi Tech's own 3D PDF (white made transparent: light grounds only). */
+export const torchCad = { src: '/media/engspaltbrenner-cad.webp', width: 1800, height: 718 }
+
+/** Wide crop of the Flex-Control welding gantry for the history band on the about page. */
+export const flexControlWide = { src: '/media/flex-control-portal.webp', width: 2048, height: 878 }
 
 export type ClipKey = keyof typeof clips
 

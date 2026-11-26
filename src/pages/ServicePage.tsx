@@ -3,6 +3,7 @@ import { useLang } from '../lib/i18n'
 import { servicePaths, type ServiceSlug } from '../lib/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Arrow, CtaBand, Gallery, HexPicture, Overline, PageHeader, Steps } from '../components/ui'
+import { TorchFeature } from '../components/TorchFeature'
 
 export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const { c, lang } = useLang()
@@ -32,6 +33,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
                 <span className="font-display text-small font-bold tabular-nums text-accent-strong">0{i + 1}</span>
                 <h3 className="text-[clamp(1.25rem,1.1rem+0.6vw,1.6rem)] leading-[1.15] tracking-[-0.02em]">
                   {it.title}
+                  {it.tagline && <span className="mt-2 block font-text text-small font-normal italic tracking-normal text-accent-strong">{it.tagline}</span>}
                   {it.aka && <span lang={lang === 'de' ? 'en' : 'de'} className="mt-2 block font-text text-small font-normal italic tracking-normal text-ink-soft">{it.aka}</span>}
                 </h3>
                 <p className="col-start-2 mt-3 text-ink-soft sm:col-start-3 sm:mt-0">{it.text}</p>
@@ -40,6 +42,8 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </ol>
         </div>
       </section>
+
+      {s.feature && <TorchFeature f={s.feature} />}
 
       <Gallery title={c.servicePage.gallery} items={s.gallery} />
 

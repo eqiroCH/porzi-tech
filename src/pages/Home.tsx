@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import { useLang } from '../lib/i18n'
-import { servicePaths } from '../lib/site'
+import { pictures, servicePaths } from '../lib/site'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { CtaBand, HexClip, HexPicture, Overline, Steps, TextLink, Arrow } from '../components/ui'
+import { CtaBand, HexClip, HexPicture, LoopVideo, Overline, Steps, TextLink, Arrow } from '../components/ui'
 
 function Hero() {
   const { c } = useLang()
@@ -53,10 +53,16 @@ function ServiceOverview() {
           </p>
         </div>
 
-        <ul className="mt-[clamp(3rem,2rem+4vw,6rem)] grid gap-x-[var(--gutter)] gap-y-16 md:grid-cols-3">
+        {/* Each card spans six shared rows (subgrid): picture, number, title, lead, list, link.
+            Leads of different length can no longer push the lists and links out of line. */}
+        <ul className="mt-[clamp(3rem,2rem+4vw,6rem)] grid gap-x-[var(--gutter)] gap-y-16 md:grid-cols-3 md:gap-y-0">
           {c.services.map((s, i) => (
-            <li key={s.slug} data-reveal style={{ ['--d' as string]: i }} className="flex flex-col">
-              <Link to={servicePaths[s.slug]} className="group flex flex-1 flex-col" aria-label={`${s.navLabel}: ${c.ui.more}`}>
+            <li key={s.slug} data-reveal style={{ ['--d' as string]: i }} className="flex flex-col md:row-span-6 md:grid md:grid-rows-subgrid">
+              <Link
+                to={servicePaths[s.slug]}
+                className="group flex flex-1 flex-col md:row-span-6 md:grid md:grid-rows-subgrid"
+                aria-label={`${s.navLabel}: ${c.ui.more}`}
+              >
                 <HexPicture pic={s.picture} className="w-[78%] transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]" delay={i} />
                 <span className="mt-8 font-display text-small font-bold tabular-nums text-accent-strong">0{i + 1}</span>
                 <h3 className="mt-2 text-lead">{s.navLabel}</h3>
@@ -69,13 +75,81 @@ function ServiceOverview() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 font-display font-bold text-accent-strong">
+                <span className="mt-auto inline-flex items-center gap-2 pt-8 font-display font-bold text-accent-strong md:justify-self-start">
                   <span className="link">{c.ui.more}</span>
                   <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
                 </span>
               </Link>
             </li>
           ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** Three tall tiles of Porzi Tech's own footage; a swipeable row on phones. */
+function InAction() {
+  const { c } = useLang()
+  const a = c.home.inAction
+  return (
+    <section className="on-night overflow-hidden bg-night py-[var(--section)] text-on-night">
+      <div className="frame">
+        <div className="grid-12 gap-y-6">
+          <div className="col-span-12 lg:col-span-7" data-reveal>
+            <Overline tone="dark">{a.overline}</Overline>
+            <h2 className="text-head text-on-night">{a.title}</h2>
+          </div>
+          <p className="col-span-12 max-w-[40ch] text-on-night-soft lg:col-span-4 lg:col-start-9 lg:self-end" data-reveal style={{ ['--d' as string]: 1 }}>
+            {a.text}
+          </p>
+        </div>
+
+        <ul className="no-scrollbar -mx-[var(--margin)] mt-[clamp(2.5rem,2rem+3vw,5rem)] flex snap-x snap-mandatory scroll-px-[var(--margin)] gap-[3px] overflow-x-auto px-[var(--margin)] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+          {a.items.map((it, i) => {
+            const service = c.services.find((s) => s.slug === it.service)!
+            const p = it.pic ? pictures[it.pic] : null
+            return (
+              <li key={i} data-reveal style={{ ['--d' as string]: i }} className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
+                <Link
+                  to={servicePaths[it.service]}
+                  aria-label={`${service.navLabel}: ${it.caption}`}
+                  className="group relative block aspect-[3/4] overflow-hidden bg-night-2"
+                >
+                  {it.clip ? (
+                    <LoopVideo
+                      clip={it.clip}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                    />
+                  ) : p ? (
+                    <img
+                      src={p.src}
+                      width={p.width}
+                      height={p.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="drift absolute inset-0 h-full w-full object-cover"
+                      style={{ objectPosition: p.focus }}
+                    />
+                  ) : null}
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 bg-night/75 px-3 py-1.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-pale backdrop-blur-sm md:left-5 md:top-5">
+                    <span className="hex-dot" aria-hidden />
+                    {service.navLabel}
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night via-night/70 to-transparent px-5 pb-5 pt-24 md:px-6 md:pb-6">
+                    <span className="block font-display text-[clamp(1.1rem,1rem+0.45vw,1.35rem)] font-bold leading-[1.2] tracking-[-0.015em] text-on-night">
+                      {it.caption}
+                    </span>
+                    <span className="mt-3 inline-flex items-center gap-2 font-display text-small font-bold text-accent-pale">
+                      <span className="link">{c.ui.more}</span>
+                      <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
@@ -143,6 +217,7 @@ export default function Home() {
     <>
       <Hero />
       <ServiceOverview />
+      <InAction />
       <Industries />
       <History />
       <Steps />

@@ -18,6 +18,8 @@ export interface ServiceItem {
   text: string
   /** Second name shown under the title, e.g. the English trade term */
   aka?: string
+  /** Short slogan under the title, in the page's own language */
+  tagline?: string
 }
 
 /**
@@ -31,6 +33,23 @@ export interface GalleryItem {
   size: 'tall' | 'wide' | 'narrow' | 'medium'
 }
 
+/** The torch story on the welding page: CAD drawing, manufacture, use. */
+export interface TorchFeature {
+  overline: string
+  title: string
+  text: string
+  sheet: { companyLabel: string; company: string; nameLabel: string; name: string; view: string; note: string }
+  steps: { title: string; text: string }[]
+}
+
+/** A tile in the home page's "Im Einsatz" row: a clip or a photo that links to its service. */
+export interface InActionItem {
+  clip?: ClipKey
+  pic?: PictureKey
+  service: ServiceSlug
+  caption: string
+}
+
 export interface ServiceCopy {
   slug: ServiceSlug
   navLabel: string
@@ -42,6 +61,7 @@ export interface ServiceCopy {
   picture: PictureKey
   items: ServiceItem[]
   gallery: GalleryItem[]
+  feature?: TorchFeature
   industries: string[]
   meta: Meta
 }
@@ -78,6 +98,7 @@ export interface Content {
     historyTitle: string
     historyText: string
     historyLink: string
+    inAction: { overline: string; title: string; text: string; items: InActionItem[] }
   }
   services: ServiceCopy[]
   servicePage: { scope: string; industries: string; gallery: string }
@@ -103,6 +124,7 @@ export interface Content {
     paragraphs: string[]
     timelineTitle: string
     timeline: { year: string; title: string; lines: string[] }[]
+    archiveCaption: string
   }
   contactPage: {
     meta: Meta
@@ -150,13 +172,16 @@ const de: Content = {
     bedienpanel: 'Bedienpanel mit Touchscreen an einer Produktionsanlage',
     engspaltNah: 'TIG-Engspaltbrenner in der Schweissfuge eines Gasturbinen-Rotors',
     engspaltbrenner: 'Vier TIG-Engspaltschweissbrenner aus eigener Herstellung',
-    rotorschweissen: 'Engspaltbrenner beim Rotorschweissen einer Gasturbine',
+    rotorZweiBrenner: 'Zwei Engspaltbrenner schweissen gleichzeitig an einem Gasturbinen-Rotor',
+    rotorBrenner: 'Engspaltbrenner in der Fuge eines Gasturbinen-Rotors',
     schweissportal: 'MSG-Schweissportal von Flex-Control in einer Fertigungshalle',
     demoturm: 'Demoturm mit Rohrleitungen, Ventilen und Behältern',
   },
   clipAlts: {
     schweissportal: 'Video: Ein Schweissportal zieht eine MSG-Naht, der Lichtbogen leuchtet türkis',
     rotorschweissen: 'Video: Ein Mitarbeiter in Porzi-Tech-Jacke kontrolliert mit Schweissschild das TIG-Engspaltschweissen eines Gasturbinen-Rotors',
+    lasersensor: 'Video: Ein Lasersensor fährt an einem Schweissportal die Naht ab, daneben der Schweissbrenner',
+    rotorGlut: 'Video: Ein Gasturbinen-Rotor dreht sich glühend zwischen zwei Lichtbögen',
   },
   home: {
     meta: {
@@ -179,33 +204,47 @@ const de: Content = {
     historyText:
       'Fabio Porzi gründete 1991 die Flex-Control in Wollerau SZ. Seit 2020 führt die Porzi Tech GmbH dieses Wissen fort und hat es um Anlagenservice und Schweisstechnik erweitert.',
     historyLink: 'Unsere Geschichte',
+    inAction: {
+      overline: 'Im Einsatz',
+      title: 'Vom Schaltschrank bis zum Rotor.',
+      text: 'Ein paar Einblicke in Anlagen und Projekte von Porzi Tech.',
+      items: [
+        { clip: 'rotorGlut', service: 'schweisstechnik', caption: 'Rotorschweissen einer Gasturbine mit TIG-Engspaltbrennern' },
+        { clip: 'lasersensor', service: 'schweisstechnik', caption: 'Schweissportal mit Laser-Nahtführung' },
+        { pic: 'demoturm', service: 'automation', caption: 'Demoturm mit Steuerung und Visualisierung' },
+      ],
+    },
   },
   services: [
     {
       slug: 'automation',
       navLabel: 'Automation',
-      title: 'SPS-Programmierung & Steuerungsbau',
+      title: 'SPS-/HMI-Programmierung & Steuerungsbau',
       lead: 'Steuerungen für Produktionsanlagen: geplant, programmiert, gebaut, montiert und vor Ort in Betrieb genommen.',
-      intro:
-        'Steuerungen auf Siemens S7 und, wo sie noch läuft, auf S5. Normgerecht dokumentiert, bei Ihnen vor Ort montiert und in Betrieb genommen.',
+      intro: 'Massgeschneiderte Steuerungen für Ihre Anlagen.',
       picture: 'bedienoberflaeche',
       items: [
         { title: 'Elektroschema', text: 'Dokumentation nach aktuellen EN-Normen, so gezeichnet, dass auch in zehn Jahren jemand damit arbeiten kann.' },
-        { title: 'SPS-Programmierung', text: 'Software für Siemens S7 und S5: stabil, wartbar und für die Leute geschrieben, die an der Anlage stehen.' },
+        { title: 'SPS-Programmierung', text: 'Software im TIA-Portal für Siemens S7: stabil, wartbar und für die Leute geschrieben, die an der Anlage stehen.' },
         { title: 'Steuerungsschränke', text: 'Normgerecht verdrahtet, geprüft und vollständig dokumentiert, bereit für den Einbau vor Ort.' },
         { title: 'Montage & Installation vor Ort', text: 'Wir montieren und installieren die Steuerung direkt in Ihrem Betrieb, sauber verlegt und beschriftet.' },
         { title: 'Inbetriebnahme', text: 'Inbetriebnahme, Optimierung und Schulung bei Ihnen vor Ort, bis die Anlage läuft.' },
+        {
+          title: 'Retrofit von Steuerungen',
+          tagline: 'Aus alt mach neu',
+          text: 'Ältere SPS-Systeme (S5) durch S7 ersetzen. Dank Modernisierung sorgen wir für Zeit-, Geld- und Ressourceneinsparungen. So können Sie Neuanschaffungen umgehen und Ihre altbewährte Anlagensteuerung noch lange Zeit weiterbetreiben.',
+        },
       ],
       gallery: [
         { pic: 'schaltschrank', size: 'tall', caption: 'Steuerungsschrank einer Produktionsanlage in der Lebensmittelindustrie' },
-        { pic: 'bedienoberflaeche', size: 'wide', caption: 'Prozessvisualisierung auf dem Tablet' },
+        { pic: 'bedienpanel', size: 'wide', caption: 'HMI-Bedienpanel an einer Produktionsanlage' },
         { pic: 'demoturm', size: 'wide', caption: 'Demoturm mit Steuerung und Visualisierung aus einer Hand' },
       ],
       industries: ['Wasseraufbereitung für Schwimmbäder', 'Lebensmittelindustrie', 'Transport- und Förderanlagen', 'Sonderanlagen'],
       meta: {
-        title: 'Automation: SPS-Programmierung & Steuerungsbau | Porzi Tech GmbH',
+        title: 'Automation: SPS-/HMI-Programmierung & Steuerungsbau | Porzi Tech GmbH',
         description:
-          'SPS-Programmierung (Siemens S7/S5), Elektroschema, Steuerungsschränke, Montage und Inbetriebnahme vor Ort – Porzi Tech GmbH, Pfäffikon SZ.',
+          'SPS- und HMI-Programmierung im TIA-Portal (Siemens S7), Elektroschema, Steuerungsschränke, Montage, Inbetriebnahme und Retrofit von S5-Steuerungen – Porzi Tech GmbH, Pfäffikon SZ.',
       },
     },
     {
@@ -248,10 +287,21 @@ const de: Content = {
       ],
       gallery: [
         { clip: 'rotorschweissen', size: 'tall', caption: 'TIG-Engspaltschweissen eines Gasturbinen-Rotors' },
-        { pic: 'engspaltbrenner', size: 'wide', caption: 'TIG-Engspaltschweissbrenner aus eigener Herstellung' },
-        { pic: 'rotorschweissen', size: 'narrow', caption: 'Engspaltbrenner im Einsatz' },
-        { pic: 'schweissportal', size: 'medium', caption: 'MSG-Schweissportal für den Fahrzeugbau' },
+        { pic: 'schweissportal', size: 'wide', caption: 'MSG-Schweissportal für den Fahrzeugbau' },
+        { pic: 'rotorBrenner', size: 'narrow', caption: 'Engspaltbrenner am Rotor' },
+        { clip: 'lasersensor', size: 'medium', caption: 'Laser-Nahtführung am Schweissportal' },
       ],
+      feature: {
+        overline: 'Eigene Konstruktion',
+        title: 'Vom CAD-Modell an den Rotor.',
+        text: 'Unsere TIG-Engspaltschweissbrenner konstruieren und bauen wir selbst. Sie sind schmal genug für die tiefen Fugen, in denen Gasturbinen-Rotoren verschweisst werden.',
+        sheet: { companyLabel: 'Firma', company: 'Porzi Tech', nameLabel: 'Benennung', name: 'TIG-Engspaltschweissbrenner', view: 'Ansicht isometrisch', note: 'Eigene Konstruktion' },
+        steps: [
+          { title: 'Konstruktion', text: 'Jeder Brenner entsteht im eigenen CAD, konstruiert und gezeichnet bei Porzi Tech.' },
+          { title: 'Herstellung', text: 'Aus der Zeichnung wird der fertige Brenner, gebaut in eigener Herstellung.' },
+          { title: 'Einsatz', text: 'Beim Rotorschweissen arbeiten mehrere Brenner gleichzeitig in den Fugen des Rotors.' },
+        ],
+      },
       industries: [
         'MSG-Schweissportale für Fahrzeugbau & Hebebühnen',
         'TIG-Engspaltbrenner für das Rotorschweissen von Gasturbinen',
@@ -303,6 +353,7 @@ const de: Content = {
       'Bereits 1991 gründete Fabio Porzi das Unternehmen Flex-Control in Wollerau SZ, spezialisiert auf Steuerungsbau und Software-Erstellung. Während fast 30 Jahren baute er ein tiefes Fachwissen auf und betreute zahlreiche Industriekunden aus verschiedensten Branchen.',
       '2020 folgte der nächste Schritt: die Gründung der Porzi Tech GmbH. Die bewährten Kompetenzen in Automation und Steuerungsbau werden fortgeführt und um zusätzliche Dienstleistungsbereiche erweitert.',
     ],
+    archiveCaption: 'Schweissportal von Flex-Control, Wollerau SZ. Mit Flex-Control begann 1991 die Geschichte von Porzi Tech.',
     timelineTitle: 'Unsere Geschichte',
     timeline: [
       { year: '1991', title: 'Gründung Flex-Control', lines: ['Start im Steuerungsbau und in der Software-Erstellung in Wollerau SZ.'] },
@@ -375,13 +426,16 @@ const en: Content = {
     bedienpanel: 'Touchscreen operator panel on a production line',
     engspaltNah: 'Narrow gap TIG torch in the weld groove of a gas turbine rotor',
     engspaltbrenner: 'Four narrow gap TIG welding torches of our own manufacture',
-    rotorschweissen: 'Narrow gap torches welding a gas turbine rotor',
+    rotorZweiBrenner: 'Two narrow gap torches welding a gas turbine rotor at the same time',
+    rotorBrenner: 'Narrow gap torch in the groove of a gas turbine rotor',
     schweissportal: 'Flex-Control MAG welding gantry in a production hall',
     demoturm: 'Demonstration tower with pipework, valves and tanks',
   },
   clipAlts: {
     schweissportal: 'Video: a welding gantry laying a MAG seam, the arc glowing turquoise',
     rotorschweissen: 'Video: a Porzi Tech technician with a welding shield watching narrow gap TIG welding on a gas turbine rotor',
+    lasersensor: 'Video: a laser sensor tracking the seam on a welding gantry, next to the welding torch',
+    rotorGlut: 'Video: a glowing gas turbine rotor turning between two welding arcs',
   },
   home: {
     meta: {
@@ -404,33 +458,47 @@ const en: Content = {
     historyText:
       'Fabio Porzi founded Flex-Control in Wollerau SZ in 1991. Since 2020, Porzi Tech GmbH has carried that knowledge forward and added plant service and welding technology.',
     historyLink: 'Our history',
+    inAction: {
+      overline: 'In action',
+      title: 'From control cabinet to turbine rotor.',
+      text: 'A few glimpses of plants and projects by Porzi Tech.',
+      items: [
+        { clip: 'rotorGlut', service: 'schweisstechnik', caption: 'Gas turbine rotor welding with narrow gap TIG torches' },
+        { clip: 'lasersensor', service: 'schweisstechnik', caption: 'Welding gantry with laser seam tracking' },
+        { pic: 'demoturm', service: 'automation', caption: 'Demonstration tower with controls and visualisation' },
+      ],
+    },
   },
   services: [
     {
       slug: 'automation',
       navLabel: 'Automation',
-      title: 'PLC Programming & Control Panel Building',
+      title: 'PLC/HMI Programming & Control Panel Building',
       lead: 'Control systems for production plants: designed, programmed, built, installed and commissioned on site.',
-      intro:
-        'Control systems on Siemens S7 and, where it is still running, on S5. Documented to current standards, installed and commissioned at your site.',
+      intro: 'Tailor-made control systems for your plants.',
       picture: 'bedienoberflaeche',
       items: [
         { title: 'Electrical schematics', text: 'Documentation to current EN standards, drawn so that someone can still work with it in ten years.' },
-        { title: 'PLC programming', text: 'Software for Siemens S7 and S5: stable, maintainable and written for the people who operate the plant.' },
+        { title: 'PLC programming', text: 'Software in TIA Portal for Siemens S7: stable, maintainable and written for the people who operate the plant.' },
         { title: 'Control cabinets', text: 'Wired to standard, tested and fully documented, ready for installation on site.' },
         { title: 'On-site installation', text: 'We mount and install the control system directly at your plant, cleanly routed and labelled.' },
         { title: 'Commissioning', text: 'Commissioning, optimisation and training at your site, until the plant is running.' },
+        {
+          title: 'Control system retrofit',
+          tagline: 'Old made new',
+          text: 'Replacing older PLC systems (S5) with S7. Modernisation saves time, money and resources, so you can avoid buying new and keep your proven plant control running for a long time to come.',
+        },
       ],
       gallery: [
         { pic: 'schaltschrank', size: 'tall', caption: 'Control cabinet for a production line in the food industry' },
-        { pic: 'bedienoberflaeche', size: 'wide', caption: 'Process visualisation on a tablet' },
+        { pic: 'bedienpanel', size: 'wide', caption: 'HMI operator panel on a production line' },
         { pic: 'demoturm', size: 'wide', caption: 'Demonstration tower: controls and visualisation from a single source' },
       ],
       industries: ['Water treatment for swimming pools', 'Food industry', 'Transport and conveyor systems', 'Special-purpose machines'],
       meta: {
-        title: 'Automation: PLC Programming & Control Panels | Porzi Tech GmbH',
+        title: 'Automation: PLC/HMI Programming & Control Panels | Porzi Tech GmbH',
         description:
-          'PLC programming (Siemens S7/S5), electrical schematics, control cabinets, on-site installation and commissioning – Porzi Tech GmbH, Pfäffikon SZ.',
+          'PLC and HMI programming in TIA Portal (Siemens S7), electrical schematics, control cabinets, installation, commissioning and retrofit of S5 controls – Porzi Tech GmbH, Pfäffikon SZ.',
       },
     },
     {
@@ -473,10 +541,21 @@ const en: Content = {
       ],
       gallery: [
         { clip: 'rotorschweissen', size: 'tall', caption: 'Narrow gap TIG welding of a gas turbine rotor' },
-        { pic: 'engspaltbrenner', size: 'wide', caption: 'Narrow gap TIG welding torches of our own manufacture' },
-        { pic: 'rotorschweissen', size: 'narrow', caption: 'Narrow gap torches at work' },
-        { pic: 'schweissportal', size: 'medium', caption: 'MAG welding gantry for vehicle construction' },
+        { pic: 'schweissportal', size: 'wide', caption: 'MAG welding gantry for vehicle construction' },
+        { pic: 'rotorBrenner', size: 'narrow', caption: 'Narrow gap torch at the rotor' },
+        { clip: 'lasersensor', size: 'medium', caption: 'Laser seam tracking on a welding gantry' },
       ],
+      feature: {
+        overline: 'Our own design',
+        title: 'From CAD model to rotor.',
+        text: 'We design and build our narrow gap TIG welding torches ourselves. They are slim enough for the deep grooves in which gas turbine rotors are welded.',
+        sheet: { companyLabel: 'Company', company: 'Porzi Tech', nameLabel: 'Title', name: 'Narrow gap TIG welding torch', view: 'Isometric view', note: 'Our own design' },
+        steps: [
+          { title: 'Design', text: 'Every torch starts in our own CAD, designed and drawn at Porzi Tech.' },
+          { title: 'Manufacture', text: 'The drawing becomes a finished torch, built in-house.' },
+          { title: 'In use', text: 'In rotor welding, several torches work in the grooves of the rotor at the same time.' },
+        ],
+      },
       industries: [
         'MAG/MIG welding gantries for vehicle construction & vehicle lifts',
         'Narrow gap TIG torches for gas turbine rotor welding',
@@ -528,6 +607,7 @@ const en: Content = {
       'Fabio Porzi founded Flex-Control in Wollerau SZ back in 1991, specialising in control panel building and software development. Over almost 30 years he built up deep expertise and looked after numerous industrial customers from a wide range of sectors.',
       'The next step followed in 2020: the founding of Porzi Tech GmbH. The proven skills in automation and control engineering carry on, extended by further service areas.',
     ],
+    archiveCaption: 'Welding gantry by Flex-Control, Wollerau SZ. Porzi Tech’s story began with Flex-Control in 1991.',
     timelineTitle: 'Our history',
     timeline: [
       { year: '1991', title: 'Flex-Control founded', lines: ['Start in control panel building and software development in Wollerau SZ.'] },

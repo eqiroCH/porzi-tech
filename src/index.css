@@ -262,3 +262,40 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ── Drawing sheet (welding page) ──────────────────────────── */
+.sheet { --sheet-m: clamp(0.85rem, 0.55rem + 1vw, 1.35rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The CAD rendering is "plotted" from left to right, a teal line marking the pen */
+  .js .plot img {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 2400ms var(--ease-in-out) 300ms;
+  }
+  .js .is-in .plot img { clip-path: inset(0); }
+  .js .plot::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    bottom: 5%;
+    left: 4%;
+    width: 2px;
+    background: var(--color-accent);
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--color-accent) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .js .is-in .plot::after { animation: plot 2400ms var(--ease-in-out) 300ms both; }
+  @media (min-width: 640px) {
+    .js .plot::after { bottom: 22%; }
+  }
+  @keyframes plot {
+    0% { left: 4%; opacity: 1; }
+    94% { opacity: 1; }
+    100% { left: 96%; opacity: 0; }
+  }
+}
+
+/* Swipe rows without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

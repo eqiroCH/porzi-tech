@@ -1,6 +1,7 @@
 import { useLang } from '../lib/i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { CtaBand, Overline, PageHeader } from '../components/ui'
+import { flexControlWide } from '../lib/site'
 
 /**
  * Portrait of Fabio Porzi (sent 11.11.2026, cropped to the hexagon ratio).
@@ -60,6 +61,28 @@ export default function UeberUns() {
             ))}
           </div>
         </div>
+
+        {/* Where it began: a Flex-Control gantry, the company Fabio Porzi founded in 1991 */}
+        <figure className="frame mt-[clamp(4rem,3rem+4vw,7rem)]" data-reveal>
+          <div className="aspect-[4/3] overflow-hidden bg-night sm:aspect-[2048/878]">
+            <div data-shutter className="h-full w-full">
+              <img
+                src={flexControlWide.src}
+                width={flexControlWide.width}
+                height={flexControlWide.height}
+                alt={c.alts.schweissportal}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: '0% 50%' }}
+              />
+            </div>
+          </div>
+          <figcaption className="mt-5 flex max-w-[72ch] items-baseline gap-2.5 font-display text-small font-medium text-ink-soft">
+            <span className="hex-dot shrink-0 text-accent" aria-hidden />
+            {a.archiveCaption}
+          </figcaption>
+        </figure>
       </section>
 
       {/* Timeline */}
