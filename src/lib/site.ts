@@ -9,15 +9,15 @@ export interface Picture {
 }
 
 export const pictures = {
-  schaltschrank: { src: '/media/schaltschrank.webp', width: 1400, height: 1050, focus: '40% 45%' },
-  bedienoberflaeche: { src: '/media/bedienoberflaeche.webp', width: 1400, height: 1050, focus: '50% 50%' },
-  bedienpanel: { src: '/media/bedienpanel.webp', width: 1050, height: 1400, focus: '45% 32%' },
-  engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1400, height: 1050, focus: '55% 45%' },
-  engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
-  rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1400, height: 1050, focus: '50% 42%' },
-  rotorBrenner: { src: '/media/rotor-brenner.webp', width: 1050, height: 1400, focus: '30% 55%' },
-  schweissportal: { src: '/media/schweissportal.webp', width: 1400, height: 1050, focus: '45% 50%' },
-  demoturm: { src: '/media/demoturm.webp', width: 1400, height: 1050, focus: '50% 40%' },
+  schaltschrank: { src: '/media/schaltschrank.webp', width: 1100, height: 825, focus: '40% 45%' },
+  bedienoberflaeche: { src: '/media/bedienoberflaeche.webp', width: 1100, height: 825, focus: '50% 50%' },
+  bedienpanel: { src: '/media/bedienpanel.webp', width: 825, height: 1100, focus: '45% 32%' },
+  engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1100, height: 825, focus: '55% 45%' },
+  engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1200, height: 900, focus: '50% 40%' },
+  rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1200, height: 900, focus: '50% 42%' },
+  rotorBrenner: { src: '/media/rotor-brenner.webp', width: 750, height: 1000, focus: '30% 55%' },
+  schweissportal: { src: '/media/schweissportal.webp', width: 1200, height: 900, focus: '45% 50%' },
+  demoturm: { src: '/media/demoturm.webp', width: 1100, height: 825, focus: '50% 40%' },
 } satisfies Record<string, Picture>
 
 export type PictureKey = keyof typeof pictures
@@ -32,8 +32,8 @@ export interface Clip {
 
 /** Short muted loops from Porzi Tech's own footage (WeTransfer, 26.11.2026). */
 export const clips = {
-  /** MSG welding gantry, 11 s, crossfaded so the loop has no seam */
-  schweissportal: { webm: '/media/schweissportal-loop.webm', mp4: '/media/schweissportal-loop.mp4', poster: '/media/schweissportal-loop-poster.webp', width: 840, height: 720 },
+  /** Home hero: rotor welding, a technician with the Porzi Tech logo on his back; 4 s, crossfaded so the loop has no seam */
+  heroRotor: { webm: '/media/hero-rotor.webm', mp4: '/media/hero-rotor.mp4', poster: '/media/hero-rotor-poster.webp', width: 700, height: 600 },
   /** Narrow gap TIG welding of a gas turbine rotor, team in Porzi Tech jackets, portrait */
   rotorschweissen: { webm: '/media/rotorschweissen.webm', mp4: '/media/rotorschweissen.mp4', poster: '/media/rotorschweissen-poster.webp', width: 540, height: 960 },
   /** Laser seam tracking sensor running along a seam on a welding gantry, portrait */
@@ -43,10 +43,10 @@ export const clips = {
 } satisfies Record<string, Clip>
 
 /** CAD rendering of the narrow gap torch, cut out of Porzi Tech's own 3D PDF (white made transparent: light grounds only). */
-export const torchCad = { src: '/media/engspaltbrenner-cad.webp', width: 1800, height: 718 }
+export const torchCad = { src: '/media/engspaltbrenner-cad.webp', width: 1400, height: 558 }
 
 /** Wide crop of the Flex-Control welding gantry for the history band on the about page. */
-export const flexControlWide = { src: '/media/flex-control-portal.webp', width: 2048, height: 878 }
+export const flexControlWide = { src: '/media/flex-control-portal.webp', width: 1600, height: 686 }
 
 export type ClipKey = keyof typeof clips
 

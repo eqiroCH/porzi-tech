@@ -227,36 +227,34 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-expo);
-    transition-delay: calc(var(--d, 0) * 80ms);
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 600ms var(--ease-out), transform 800ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 70ms);
   }
   .js [data-reveal].is-in {
     opacity: 1;
     transform: none;
   }
 
-  /* Pictures open from the bottom edge inside their shape */
+  /* Pictures settle in from a slight zoom. Only opacity and transform change, which the
+     graphics card composites; animating clip-path made the browser repaint every frame. */
   .js [data-shutter] {
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1100ms var(--ease-in-out);
-    transition-delay: calc(var(--d, 0) * 80ms);
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 800ms var(--ease-out), transform 1400ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 70ms);
   }
-  .js [data-shutter] img,
-  .js [data-shutter] video {
-    transform: scale(1.12);
-    transition: transform 1500ms var(--ease-soft);
+  .js [data-shutter].is-in {
+    opacity: 1;
+    transform: none;
   }
-  .js [data-shutter].is-in { clip-path: inset(0); }
-  .js [data-shutter].is-in img,
-  .js [data-shutter].is-in video { transform: none; }
 
   /* One moving picture: a slow drift */
   @keyframes drift {
     from { transform: scale(1.06) translate3d(-1.5%, 0, 0); }
     to   { transform: scale(1.06) translate3d(1.5%, -1%, 0); }
   }
-  .drift { animation: drift 18s var(--ease-soft) infinite alternate; }
+  .drift { animation: drift 18s var(--ease-soft) infinite alternate; will-change: transform; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -266,33 +264,43 @@ p { text-wrap: pretty; }
 /* ── Drawing sheet (welding page) ──────────────────────────── */
 .sheet { --sheet-m: clamp(0.85rem, 0.55rem + 1vw, 1.35rem); }
 
+.plot { isolation: isolate; }
+
 @media (prefers-reduced-motion: no-preference) {
-  /* The CAD rendering is "plotted" from left to right, a teal line marking the pen */
-  .js .plot img {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 2400ms var(--ease-in-out) 300ms;
-  }
-  .js .is-in .plot img { clip-path: inset(0); }
+  /* The CAD rendering is "plotted" from left to right: a white sheet shrinks away towards the
+     right while a teal line marks the pen. Both move with transform only, so it stays smooth. */
+  .js .plot::before,
   .js .plot::after {
     content: '';
     position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4%;
+    right: 4%;
+    pointer-events: none;
+  }
+  .js .plot::before {
+    z-index: 1;
+    background: #fff;
+    transform-origin: 100% 50%;
+    transition: transform 2400ms var(--ease-in-out) 300ms;
+  }
+  .js .is-in .plot::before { transform: scaleX(0); }
+  .js .plot::after {
+    z-index: 2;
     top: 5%;
     bottom: 5%;
-    left: 4%;
-    width: 2px;
-    background: var(--color-accent);
-    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--color-accent) 60%, transparent);
+    border-left: 2px solid var(--color-accent);
     opacity: 0;
-    pointer-events: none;
   }
   .js .is-in .plot::after { animation: plot 2400ms var(--ease-in-out) 300ms both; }
   @media (min-width: 640px) {
     .js .plot::after { bottom: 22%; }
   }
   @keyframes plot {
-    0% { left: 4%; opacity: 1; }
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
     94% { opacity: 1; }
-    100% { left: 96%; opacity: 0; }
+    100% { transform: translate3d(100%, 0, 0); opacity: 0; }
   }
 }
 

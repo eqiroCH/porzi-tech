@@ -31,6 +31,7 @@ export function HexPicture({
           height={p.height}
           alt={c.alts[pic]}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
           decoding="async"
           className={drift ? 'drift' : undefined}
           style={{ objectPosition: p.focus }}
@@ -40,9 +41,16 @@ export function HexPicture({
   )
 }
 
+/** Resolves once the page itself has finished loading, so clips never compete with text and pictures. */
+const pageLoaded = new Promise<void>((resolve) => {
+  if (typeof window === 'undefined' || document.readyState === 'complete') resolve()
+  else window.addEventListener('load', () => resolve(), { once: true })
+})
+
 /**
- * A short muted loop. It plays only while on screen, and never for people who
- * ask for reduced motion: they see the poster frame instead.
+ * A short muted loop. Only the small poster loads with the page; the clip itself is fetched
+ * once it comes near the screen (after the page has loaded), plays only while visible,
+ * and never for people who ask for reduced motion.
  */
 export function LoopVideo({ clip, className = '', eager = false }: { clip: ClipKey; className?: string; eager?: boolean }) {
   const { c } = useLang()
@@ -53,15 +61,18 @@ export function LoopVideo({ clip, className = '', eager = false }: { clip: ClipK
   useEffect(() => {
     const el = ref.current
     if (!el || still) return
+    let visible = false
+    let alive = true
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {})
-        else el.pause()
+        visible = entry.isIntersecting
+        if (!visible) el.pause()
+        else pageLoaded.then(() => { if (alive && visible) el.play().catch(() => {}) })
       },
-      { threshold: 0.15 },
+      { threshold: 0.1, rootMargin: '200px 0px' },
     )
     io.observe(el)
-    return () => io.disconnect()
+    return () => { alive = false; io.disconnect() }
   }, [still])
 
   return (
@@ -74,7 +85,8 @@ export function LoopVideo({ clip, className = '', eager = false }: { clip: ClipK
       muted
       loop
       playsInline
-      preload={eager ? 'auto' : 'metadata'}
+      preload="none"
+      data-eager={eager || undefined}
       aria-label={c.clipAlts[clip]}
       role="img"
       disablePictureInPicture

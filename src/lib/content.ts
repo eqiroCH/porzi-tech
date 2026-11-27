@@ -178,7 +178,7 @@ const de: Content = {
     demoturm: 'Demoturm mit Rohrleitungen, Ventilen und Behältern',
   },
   clipAlts: {
-    schweissportal: 'Video: Ein Schweissportal zieht eine MSG-Naht, der Lichtbogen leuchtet türkis',
+    heroRotor: 'Video: Ein Porzi-Tech-Mitarbeiter beobachtet das TIG-Engspaltschweissen an einem Gasturbinen-Rotor',
     rotorschweissen: 'Video: Ein Mitarbeiter in Porzi-Tech-Jacke kontrolliert mit Schweissschild das TIG-Engspaltschweissen eines Gasturbinen-Rotors',
     lasersensor: 'Video: Ein Lasersensor fährt an einem Schweissportal die Naht ab, daneben der Schweissbrenner',
     rotorGlut: 'Video: Ein Gasturbinen-Rotor dreht sich glühend zwischen zwei Lichtbögen',
@@ -432,7 +432,7 @@ const en: Content = {
     demoturm: 'Demonstration tower with pipework, valves and tanks',
   },
   clipAlts: {
-    schweissportal: 'Video: a welding gantry laying a MAG seam, the arc glowing turquoise',
+    heroRotor: 'Video: a Porzi Tech technician watching narrow gap TIG welding on a gas turbine rotor',
     rotorschweissen: 'Video: a Porzi Tech technician with a welding shield watching narrow gap TIG welding on a gas turbine rotor',
     lasersensor: 'Video: a laser sensor tracking the seam on a welding gantry, next to the welding torch',
     rotorGlut: 'Video: a glowing gas turbine rotor turning between two welding arcs',

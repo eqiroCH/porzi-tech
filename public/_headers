@@ -1,0 +1,13 @@
+# Netlify response headers. Built JS/CSS carry a content hash in their name, so they never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and clips keep their names when replaced: cache for a day, then revalidate in the background.
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og/*
+  Cache-Control: public, max-age=86400

@@ -26,11 +26,11 @@ function Hero() {
           </div>
         </div>
 
-        {/* Two hexagons, set as in a honeycomb: a control cabinet, and a welding gantry at work */}
+        {/* Two hexagons, set as in a honeycomb: a control cabinet, and rotor welding with the Porzi Tech team */}
         <div className="col-span-12 sm:col-span-10 sm:col-start-2 lg:col-span-6 lg:col-start-7">
           <div className="relative aspect-[1.37]">
             <HexPicture pic="schaltschrank" eager drift className="!absolute left-0 top-0 w-[55.5%]" />
-            <HexClip clip="schweissportal" eager delay={2} className="!absolute left-[44.5%] top-[34.5%] w-[55.5%]" />
+            <HexClip clip="heroRotor" eager delay={2} className="!absolute left-[44.5%] top-[34.5%] w-[55.5%]" />
           </div>
         </div>
       </div>
@@ -133,7 +133,7 @@ function InAction() {
                       style={{ objectPosition: p.focus }}
                     />
                   ) : null}
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 bg-night/75 px-3 py-1.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-pale backdrop-blur-sm md:left-5 md:top-5">
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 bg-night/85 px-3 py-1.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.16em] text-accent-pale md:left-5 md:top-5">
                     <span className="hex-dot" aria-hidden />
                     {service.navLabel}
                   </span>
