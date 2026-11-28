@@ -24,13 +24,14 @@ export interface ServiceItem {
 
 /**
  * One tile in a service page's "Aus der Praxis" mosaic.
- * size: tall = left column over two rows, wide = full right column, narrow/medium = share a right-hand row (3 + 4 columns).
+ * size: tall = left column over two rows, wide = full right column, narrow/medium = share a right-hand row (3 + 4 columns),
+ * half = two equal tiles side by side over both rows.
  */
 export interface GalleryItem {
   pic?: PictureKey
   clip?: ClipKey
   caption: string
-  size: 'tall' | 'wide' | 'narrow' | 'medium'
+  size: 'tall' | 'wide' | 'narrow' | 'medium' | 'half'
 }
 
 /** The torch story on the welding page: CAD drawing, manufacture, use. */
@@ -168,6 +169,7 @@ const de: Content = {
   nav: { about: 'Über uns', contact: 'Kontakt' },
   alts: {
     schaltschrank: 'Offener Steuerungsschrank mit Siemens-SPS, Frequenzumrichter und Reihenklemmen',
+    schaltschrankHero: 'Offener Steuerungsschrank mit Siemens-SPS, Frequenzumrichter und Reihenklemmen',
     bedienoberflaeche: 'Tablet mit Prozessvisualisierung: Anlagenschema mit Strängen und Ventilen',
     bedienpanel: 'Bedienpanel mit Touchscreen an einer Produktionsanlage',
     engspaltNah: 'TIG-Engspaltbrenner in der Schweissfuge eines Gasturbinen-Rotors',
@@ -181,7 +183,6 @@ const de: Content = {
     heroRotor: 'Video: Ein Porzi-Tech-Mitarbeiter beobachtet das TIG-Engspaltschweissen an einem Gasturbinen-Rotor',
     rotorschweissen: 'Video: Ein Mitarbeiter in Porzi-Tech-Jacke kontrolliert mit Schweissschild das TIG-Engspaltschweissen eines Gasturbinen-Rotors',
     lasersensor: 'Video: Ein Lasersensor fährt an einem Schweissportal die Naht ab, daneben der Schweissbrenner',
-    rotorGlut: 'Video: Ein Gasturbinen-Rotor dreht sich glühend zwischen zwei Lichtbögen',
   },
   home: {
     meta: {
@@ -209,7 +210,7 @@ const de: Content = {
       title: 'Vom Schaltschrank bis zum Rotor.',
       text: 'Ein paar Einblicke in Anlagen und Projekte von Porzi Tech.',
       items: [
-        { clip: 'rotorGlut', service: 'schweisstechnik', caption: 'Rotorschweissen einer Gasturbine mit TIG-Engspaltbrennern' },
+        { pic: 'rotorZweiBrenner', service: 'schweisstechnik', caption: 'Rotorschweissen einer Gasturbine mit TIG-Engspaltbrennern' },
         { clip: 'lasersensor', service: 'schweisstechnik', caption: 'Schweissportal mit Laser-Nahtführung' },
         { pic: 'demoturm', service: 'automation', caption: 'Demoturm mit Steuerung und Visualisierung' },
       ],
@@ -236,9 +237,8 @@ const de: Content = {
         },
       ],
       gallery: [
-        { pic: 'schaltschrank', size: 'tall', caption: 'Steuerungsschrank einer Produktionsanlage in der Lebensmittelindustrie' },
-        { pic: 'bedienpanel', size: 'wide', caption: 'HMI-Bedienpanel an einer Produktionsanlage' },
-        { pic: 'demoturm', size: 'wide', caption: 'Demoturm mit Steuerung und Visualisierung aus einer Hand' },
+        { pic: 'schaltschrank', size: 'half', caption: 'Steuerungsschrank einer Produktionsanlage in der Lebensmittelindustrie' },
+        { pic: 'demoturm', size: 'half', caption: 'Demoturm mit Steuerung und Visualisierung aus einer Hand' },
       ],
       industries: ['Wasseraufbereitung für Schwimmbäder', 'Lebensmittelindustrie', 'Transport- und Förderanlagen', 'Sonderanlagen'],
       meta: {
@@ -422,6 +422,7 @@ const en: Content = {
   nav: { about: 'About us', contact: 'Contact' },
   alts: {
     schaltschrank: 'Open control cabinet with Siemens PLC, frequency converter and terminal blocks',
+    schaltschrankHero: 'Open control cabinet with Siemens PLC, frequency converter and terminal blocks',
     bedienoberflaeche: 'Tablet showing a process visualisation: plant diagram with lines and valves',
     bedienpanel: 'Touchscreen operator panel on a production line',
     engspaltNah: 'Narrow gap TIG torch in the weld groove of a gas turbine rotor',
@@ -435,7 +436,6 @@ const en: Content = {
     heroRotor: 'Video: a Porzi Tech technician watching narrow gap TIG welding on a gas turbine rotor',
     rotorschweissen: 'Video: a Porzi Tech technician with a welding shield watching narrow gap TIG welding on a gas turbine rotor',
     lasersensor: 'Video: a laser sensor tracking the seam on a welding gantry, next to the welding torch',
-    rotorGlut: 'Video: a glowing gas turbine rotor turning between two welding arcs',
   },
   home: {
     meta: {
@@ -463,7 +463,7 @@ const en: Content = {
       title: 'From control cabinet to turbine rotor.',
       text: 'A few glimpses of plants and projects by Porzi Tech.',
       items: [
-        { clip: 'rotorGlut', service: 'schweisstechnik', caption: 'Gas turbine rotor welding with narrow gap TIG torches' },
+        { pic: 'rotorZweiBrenner', service: 'schweisstechnik', caption: 'Gas turbine rotor welding with narrow gap TIG torches' },
         { clip: 'lasersensor', service: 'schweisstechnik', caption: 'Welding gantry with laser seam tracking' },
         { pic: 'demoturm', service: 'automation', caption: 'Demonstration tower with controls and visualisation' },
       ],
@@ -490,9 +490,8 @@ const en: Content = {
         },
       ],
       gallery: [
-        { pic: 'schaltschrank', size: 'tall', caption: 'Control cabinet for a production line in the food industry' },
-        { pic: 'bedienpanel', size: 'wide', caption: 'HMI operator panel on a production line' },
-        { pic: 'demoturm', size: 'wide', caption: 'Demonstration tower: controls and visualisation from a single source' },
+        { pic: 'schaltschrank', size: 'half', caption: 'Control cabinet for a production line in the food industry' },
+        { pic: 'demoturm', size: 'half', caption: 'Demonstration tower: controls and visualisation from a single source' },
       ],
       industries: ['Water treatment for swimming pools', 'Food industry', 'Transport and conveyor systems', 'Special-purpose machines'],
       meta: {

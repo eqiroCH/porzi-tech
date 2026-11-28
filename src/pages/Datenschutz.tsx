@@ -34,6 +34,9 @@ export default function Datenschutz() {
               date and time of access, page visited, browser type). These server log files serve technical security and
               smooth operation. They are not combined with other data sources.
             </p>
+            <p>
+              The hosting provider is Netlify, Inc. (USA). Server log files may therefore also be processed in the USA.
+            </p>
           </LegalBlock>
           <LegalBlock title="3. Contacting us">
             <p>
@@ -81,6 +84,10 @@ export default function Datenschutz() {
             Browsertyp). Diese Server-Logfiles dienen der technischen Sicherheit und der
             Sicherstellung eines störungsfreien Betriebs. Eine Zusammenführung mit anderen
             Datenquellen findet nicht statt.
+          </p>
+          <p>
+            Hosting-Anbieter ist Netlify, Inc. (USA). Die Server-Logfiles können deshalb auch in
+            den USA bearbeitet werden.
           </p>
         </LegalBlock>
         <LegalBlock title="3. Kontaktaufnahme">

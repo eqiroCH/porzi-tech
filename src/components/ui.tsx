@@ -113,6 +113,7 @@ const tileSize: Record<GalleryItem['size'], string> = {
   wide: 'aspect-[4/3] md:aspect-auto md:col-span-7',
   narrow: 'aspect-[4/3] md:aspect-auto md:col-span-3',
   medium: 'aspect-[4/3] md:aspect-auto md:col-span-4',
+  half: 'aspect-[4/3] md:aspect-auto md:col-span-6 md:row-span-2',
 }
 
 /** Mosaic of the client's own photos and footage, captions laid over the bottom edge. */
@@ -125,7 +126,7 @@ export function Gallery({ title, items }: { title: string; items: GalleryItem[] 
         <div data-reveal>
           <Overline tone="dark">{title}</Overline>
         </div>
-        <ul className="mt-4 grid gap-[3px] md:auto-rows-[clamp(15rem,9rem+11vw,24rem)] md:grid-cols-12">
+        <ul className="mt-4 grid gap-[3px] md:auto-rows-[clamp(15rem,8rem+15vw,27rem)] md:grid-cols-12">
           {items.map((it, i) => {
             const p = it.pic ? pictures[it.pic] : null
             return (

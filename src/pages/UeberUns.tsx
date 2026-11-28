@@ -62,9 +62,10 @@ export default function UeberUns() {
           </div>
         </div>
 
-        {/* Where it began: a Flex-Control gantry, the company Fabio Porzi founded in 1991 */}
-        <figure className="frame mt-[clamp(4rem,3rem+4vw,7rem)]" data-reveal>
-          <div className="aspect-[4/3] overflow-hidden bg-night sm:aspect-[2048/878]">
+        {/* Where it began: a Flex-Control gantry, the company Fabio Porzi founded in 1991.
+            An older camera photo, so it is shown at a size where it stays sharp. */}
+        <figure className="frame mt-[clamp(4rem,3rem+4vw,7rem)] grid-12 items-end gap-y-5" data-reveal>
+          <div className="col-span-12 aspect-[4/3] overflow-hidden bg-night sm:aspect-[2048/878] lg:col-span-8">
             <div data-shutter className="h-full w-full">
               <img
                 src={flexControlWide.src}
@@ -78,7 +79,7 @@ export default function UeberUns() {
               />
             </div>
           </div>
-          <figcaption className="mt-5 flex max-w-[72ch] items-baseline gap-2.5 font-display text-small font-medium text-ink-soft">
+          <figcaption className="col-span-12 flex max-w-[44ch] items-baseline gap-2.5 font-display text-small font-medium text-ink-soft lg:col-span-4 lg:pb-1">
             <span className="hex-dot shrink-0 text-accent" aria-hidden />
             {a.archiveCaption}
           </figcaption>

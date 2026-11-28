@@ -1,0 +1,15 @@
+# Netlify: the site is a single-page app. Each page is answered with index.html, and the app shows it.
+# Without these rules a direct visit to e.g. /schweisstechnik (a shared link, a reload, Google) ends in a 404.
+/automation        /index.html   200
+/anlagenservice    /index.html   200
+/schweisstechnik   /index.html   200
+/ueber-uns         /index.html   200
+/kontakt           /index.html   200
+/impressum         /index.html   200
+/datenschutz       /index.html   200
+
+# Page from the first draft, dropped in the August 2026 brief
+/fahrzeugtechnik   /              301
+
+# Anything else: the app's own "page not found", with a real 404 status
+/*                 /index.html   404
