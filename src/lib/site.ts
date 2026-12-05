@@ -12,13 +12,16 @@ export const pictures = {
   schaltschrank: { src: '/media/schaltschrank.webp', width: 1600, height: 1200, focus: '40% 45%' },
   /** Same cabinet, smaller file for the home hero (the first picture a visitor waits for) */
   schaltschrankHero: { src: '/media/schaltschrank-hero.webp', width: 900, height: 675, focus: '40% 45%' },
-  bedienoberflaeche: { src: '/media/bedienoberflaeche.webp', width: 1300, height: 975, focus: '50% 50%' },
+  bedienoberflaeche: { src: '/media/bedienoberflaeche.webp', width: 1300, height: 1018, focus: '50% 50%' },
   bedienpanel: { src: '/media/bedienpanel.webp', width: 1200, height: 1600, focus: '45% 32%' },
   engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1300, height: 975, focus: '55% 45%' },
   engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
   rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1600, height: 1200, focus: '50% 42%' },
   rotorBrenner: { src: '/media/rotor-brenner.webp', width: 1100, height: 1467, focus: '30% 55%' },
   schweissportal: { src: '/media/schweissportal.webp', width: 1600, height: 1200, focus: '45% 50%' },
+  /** Retrofit, same cabinet: the old Omron PLC (the client's photo is only 360 px) and the new Siemens */
+  spsVorher: { src: '/media/sps-vorher.webp', width: 360, height: 480, focus: '50% 40%' },
+  spsNachher: { src: '/media/sps-nachher.webp', width: 900, height: 1200, focus: '50% 40%' },
   demoturm: { src: '/media/demoturm.webp', width: 1800, height: 1350, focus: '50% 40%' },
 } satisfies Record<string, Picture>
 
@@ -45,8 +48,18 @@ export const clips = {
 /** CAD rendering of the narrow gap torch, cut out of Porzi Tech's own 3D PDF (white made transparent: light grounds only). */
 export const torchCad = { src: '/media/engspaltbrenner-cad.webp', width: 1600, height: 638 }
 
-/** Wide crop of the Flex-Control welding gantry for the history band on the about page. */
-export const flexControlWide = { src: '/media/flex-control-portal.webp', width: 2048, height: 878 }
+/**
+ * Reference customers on the about page, shown with logo but without a link (client's brief).
+ * Only customers who agreed in writing (mails in the client's WeTransfer of 01.12.2026).
+ * Stadler and Läderach are still pending: add them here once they say yes.
+ * h = logo height in px on the tile, so wide and compact logos look equally heavy.
+ */
+export const references = [
+  { name: 'Geberit', src: '/media/kunden/geberit.svg', w: 225, h: 31, show: 30 },
+  { name: 'Apaco', src: '/media/kunden/apaco.png', w: 1147, h: 142, show: 30 },
+  { name: 'Trösch Fahrzeugbau', src: '/media/kunden/troesch.png', w: 448, h: 91, show: 36 },
+  { name: 'Swiss Holiday Park', src: '/media/kunden/swiss-holiday-park.svg', w: 328, h: 200, show: 64 },
+]
 
 export type ClipKey = keyof typeof clips
 

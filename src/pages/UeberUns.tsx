@@ -1,7 +1,7 @@
 import { useLang } from '../lib/i18n'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { CtaBand, Overline, PageHeader } from '../components/ui'
-import { flexControlWide } from '../lib/site'
+import { references } from '../lib/site'
 
 /**
  * Portrait of Fabio Porzi (sent 11.11.2026, cropped to the hexagon ratio).
@@ -62,28 +62,29 @@ export default function UeberUns() {
           </div>
         </div>
 
-        {/* Where it began: a Flex-Control gantry, the company Fabio Porzi founded in 1991.
-            An older camera photo, so it is shown at a size where it stays sharp. */}
-        <figure className="frame mt-[clamp(4rem,3rem+4vw,7rem)] grid-12 items-end gap-y-5" data-reveal>
-          <div className="col-span-12 aspect-[4/3] overflow-hidden bg-night sm:aspect-[2048/878] lg:col-span-8">
-            <div data-shutter className="h-full w-full">
-              <img
-                src={flexControlWide.src}
-                width={flexControlWide.width}
-                height={flexControlWide.height}
-                alt={c.alts.schweissportal}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: '0% 50%' }}
-              />
-            </div>
+        {/* References: customers who agreed in writing, logo without link (client's brief) */}
+        <div className="frame mt-[clamp(4rem,3rem+4vw,7rem)]">
+          <div data-reveal>
+            <Overline>{a.references.overline}</Overline>
+            <h2 className="max-w-[30ch] text-lead font-display font-bold leading-[1.25] tracking-[-0.02em]">{a.references.title}</h2>
           </div>
-          <figcaption className="col-span-12 flex max-w-[44ch] items-baseline gap-2.5 font-display text-small font-medium text-ink-soft lg:col-span-4 lg:pb-1">
-            <span className="hex-dot shrink-0 text-accent" aria-hidden />
-            {a.archiveCaption}
-          </figcaption>
-        </figure>
+          <ul className="mt-8 grid grid-cols-2 gap-[3px] md:grid-cols-4">
+            {references.map((r, i) => (
+              <li key={r.name} data-reveal style={{ ['--d' as string]: i }} className="grid aspect-[3/2] place-items-center bg-white px-6 ring-1 ring-inset ring-ink/10">
+                <img
+                  src={r.src}
+                  width={r.w}
+                  height={r.h}
+                  alt={r.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-auto max-w-full object-contain"
+                  style={{ height: `clamp(${Math.round(r.show * 0.7)}px, ${(r.show / 14.4).toFixed(2)}vw, ${r.show}px)` }}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Timeline */}

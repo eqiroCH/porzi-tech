@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useLang } from '../lib/i18n'
-import { servicePaths, type ServiceSlug } from '../lib/site'
+import { pictures, servicePaths, type ServiceSlug } from '../lib/site'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { Arrow, CtaBand, Gallery, HexPicture, Overline, PageHeader, Steps } from '../components/ui'
 import { TorchFeature } from '../components/TorchFeature'
@@ -42,6 +42,33 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
           </ol>
         </div>
       </section>
+
+      {/* Retrofit on one cabinet, before and after (automation page) */}
+      {s.beforeAfter && (
+        <section className="bg-paper-2 py-[var(--section)]">
+          <div className="frame grid-12 items-center gap-y-10">
+            <div className="col-span-12 lg:col-span-5" data-reveal>
+              <Overline>{s.beforeAfter.overline}</Overline>
+              <h2 className="text-head">{s.beforeAfter.title}</h2>
+              <p className="mt-6 max-w-[44ch] text-ink-soft">{s.beforeAfter.text}</p>
+            </div>
+            <div className="col-span-12 grid grid-cols-2 gap-[3px] sm:col-span-10 sm:col-start-2 lg:col-span-5 lg:col-start-8">
+              {([['spsVorher', s.beforeAfter.before], ['spsNachher', s.beforeAfter.after]] as const).map(([key, label], i) => {
+                const p = pictures[key]
+                return (
+                  <figure key={key} data-reveal style={{ ['--d' as string]: i + 1 }} className="relative aspect-[3/4] overflow-hidden bg-night">
+                    <img src={p.src} width={p.width} height={p.height} alt={c.alts[key]} loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: p.focus }} />
+                    <figcaption className={`absolute left-3 top-3 inline-flex items-center gap-2 px-3 py-1.5 font-display text-[0.7rem] font-bold uppercase tracking-[0.14em] ${i === 0 ? 'bg-night/85 text-on-night-soft' : 'bg-accent text-white'}`}>
+                      <span className="hex-dot" aria-hidden />
+                      {label}
+                    </figcaption>
+                  </figure>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {s.feature && <TorchFeature f={s.feature} />}
 

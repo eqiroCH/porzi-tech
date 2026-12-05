@@ -63,6 +63,8 @@ export interface ServiceCopy {
   items: ServiceItem[]
   gallery: GalleryItem[]
   feature?: TorchFeature
+  /** Retrofit shown on one cabinet, before and after */
+  beforeAfter?: { overline: string; title: string; text: string; before: string; after: string }
   industries: string[]
   meta: Meta
 }
@@ -125,7 +127,7 @@ export interface Content {
     paragraphs: string[]
     timelineTitle: string
     timeline: { year: string; title: string; lines: string[] }[]
-    archiveCaption: string
+    references: { overline: string; title: string }
   }
   contactPage: {
     meta: Meta
@@ -178,6 +180,8 @@ const de: Content = {
     rotorBrenner: 'Engspaltbrenner in der Fuge eines Gasturbinen-Rotors',
     schweissportal: 'MSG-Schweissportal von Flex-Control in einer Fertigungshalle',
     demoturm: 'Demoturm mit Rohrleitungen, Ventilen und Behältern',
+    spsVorher: 'Steuerungsschrank vor dem Umbau mit alter Omron-SPS und dichter Verdrahtung',
+    spsNachher: 'Derselbe Steuerungsschrank nach dem Umbau mit Siemens-Steuerung',
   },
   clipAlts: {
     heroRotor: 'Video: Ein Porzi-Tech-Mitarbeiter beobachtet das TIG-Engspaltschweissen an einem Gasturbinen-Rotor',
@@ -240,6 +244,13 @@ const de: Content = {
         { pic: 'schaltschrank', size: 'half', caption: 'Steuerungsschrank einer Produktionsanlage in der Lebensmittelindustrie' },
         { pic: 'demoturm', size: 'half', caption: 'Demoturm mit Steuerung und Visualisierung aus einer Hand' },
       ],
+      beforeAfter: {
+        overline: 'Retrofit von Steuerungen',
+        title: 'Aus alt mach neu.',
+        text: 'Derselbe Steuerungsschrank vor und nach dem Umbau: Die alte Omron-Steuerung ist durch eine Siemens-Steuerung ersetzt, die Anlage läuft weiter.',
+        before: 'Vorher',
+        after: 'Nachher',
+      },
       industries: ['Wasseraufbereitung für Schwimmbäder', 'Lebensmittelindustrie', 'Transport- und Förderanlagen', 'Sonderanlagen'],
       meta: {
         title: 'Automation: SPS-/HMI-Programmierung & Steuerungsbau | Porzi Tech GmbH',
@@ -319,7 +330,7 @@ const de: Content = {
     title: 'So arbeiten wir',
     items: [
       { title: 'Anfrage', text: 'Sie rufen an oder schreiben uns. Wir klären Ihr Anliegen rasch und fragen nach, was wir für eine Einschätzung brauchen.' },
-      { title: 'Offerte', text: 'Sie erhalten eine Offerte mit klarem Leistungsumfang. Was nicht drinsteht, kostet nichts extra.' },
+      { title: 'Offerte', text: 'Sie erhalten eine Offerte mit klarem Leistungsumfang. Transparent kalkuliert und ohne versteckte Zusatzkosten.' },
       { title: 'Umsetzung', text: 'Wir führen die Arbeit fachgerecht aus, halten Termine und sagen es Ihnen früh, wenn sich etwas ändert.' },
       { title: 'Übergabe', text: 'Sie bekommen eine vollständige Dokumentation. Und wenn später eine Frage auftaucht, rufen Sie dieselbe Nummer an.' },
     ],
@@ -353,7 +364,7 @@ const de: Content = {
       'Bereits 1991 gründete Fabio Porzi das Unternehmen Flex-Control in Wollerau SZ, spezialisiert auf Steuerungsbau und Software-Erstellung. Während fast 30 Jahren baute er ein tiefes Fachwissen auf und betreute zahlreiche Industriekunden aus verschiedensten Branchen.',
       '2020 folgte der nächste Schritt: die Gründung der Porzi Tech GmbH. Die bewährten Kompetenzen in Automation und Steuerungsbau werden fortgeführt und um zusätzliche Dienstleistungsbereiche erweitert.',
     ],
-    archiveCaption: 'Schweissportal von Flex-Control, Wollerau SZ. Mit Flex-Control begann 1991 die Geschichte von Porzi Tech.',
+    references: { overline: 'Referenzen', title: 'Hier eine Auswahl unserer namhaften Kunden.' },
     timelineTitle: 'Unsere Geschichte',
     timeline: [
       { year: '1991', title: 'Gründung Flex-Control', lines: ['Start im Steuerungsbau und in der Software-Erstellung in Wollerau SZ.'] },
@@ -431,6 +442,8 @@ const en: Content = {
     rotorBrenner: 'Narrow gap torch in the groove of a gas turbine rotor',
     schweissportal: 'Flex-Control MAG welding gantry in a production hall',
     demoturm: 'Demonstration tower with pipework, valves and tanks',
+    spsVorher: 'Control cabinet before the upgrade, with the old Omron PLC and dense wiring',
+    spsNachher: 'The same control cabinet after the upgrade, with a Siemens control system',
   },
   clipAlts: {
     heroRotor: 'Video: a Porzi Tech technician watching narrow gap TIG welding on a gas turbine rotor',
@@ -493,6 +506,13 @@ const en: Content = {
         { pic: 'schaltschrank', size: 'half', caption: 'Control cabinet for a production line in the food industry' },
         { pic: 'demoturm', size: 'half', caption: 'Demonstration tower: controls and visualisation from a single source' },
       ],
+      beforeAfter: {
+        overline: 'Control system retrofit',
+        title: 'Old made new.',
+        text: 'The same control cabinet before and after the upgrade: the old Omron PLC has been replaced by a Siemens control system, and the plant keeps running.',
+        before: 'Before',
+        after: 'After',
+      },
       industries: ['Water treatment for swimming pools', 'Food industry', 'Transport and conveyor systems', 'Special-purpose machines'],
       meta: {
         title: 'Automation: PLC/HMI Programming & Control Panels | Porzi Tech GmbH',
@@ -572,7 +592,7 @@ const en: Content = {
     title: 'How we work',
     items: [
       { title: 'Enquiry', text: 'You call or write to us. We clarify your request quickly and ask for what we need to make an assessment.' },
-      { title: 'Quotation', text: 'You receive a quotation with a clear scope. Anything not in it costs nothing extra.' },
+      { title: 'Quotation', text: 'You receive a quotation with a clear scope. Transparently calculated, with no hidden extra costs.' },
       { title: 'Execution', text: 'We carry out the work professionally, keep to deadlines and tell you early if anything changes.' },
       { title: 'Handover', text: 'You receive complete documentation. And if a question comes up later, you call the same number.' },
     ],
@@ -606,7 +626,7 @@ const en: Content = {
       'Fabio Porzi founded Flex-Control in Wollerau SZ back in 1991, specialising in control panel building and software development. Over almost 30 years he built up deep expertise and looked after numerous industrial customers from a wide range of sectors.',
       'The next step followed in 2020: the founding of Porzi Tech GmbH. The proven skills in automation and control engineering carry on, extended by further service areas.',
     ],
-    archiveCaption: 'Welding gantry by Flex-Control, Wollerau SZ. Porzi Tech’s story began with Flex-Control in 1991.',
+    references: { overline: 'References', title: 'A selection of our well-known customers.' },
     timelineTitle: 'Our history',
     timeline: [
       { year: '1991', title: 'Flex-Control founded', lines: ['Start in control panel building and software development in Wollerau SZ.'] },
