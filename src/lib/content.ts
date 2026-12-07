@@ -25,13 +25,13 @@ export interface ServiceItem {
 /**
  * One tile in a service page's "Aus der Praxis" mosaic.
  * size: tall = left column over two rows, wide = full right column, narrow/medium = share a right-hand row (3 + 4 columns),
- * half = two equal tiles side by side over both rows.
+ * half = two equal tiles side by side over both rows, third = a third of the width over both rows.
  */
 export interface GalleryItem {
   pic?: PictureKey
   clip?: ClipKey
   caption: string
-  size: 'tall' | 'wide' | 'narrow' | 'medium' | 'half'
+  size: 'tall' | 'wide' | 'narrow' | 'medium' | 'half' | 'third'
 }
 
 /** The torch story on the welding page: CAD drawing, manufacture, use. */
@@ -178,7 +178,7 @@ const de: Content = {
     engspaltbrenner: 'Vier TIG-Engspaltschweissbrenner aus eigener Herstellung',
     rotorZweiBrenner: 'Zwei Engspaltbrenner schweissen gleichzeitig an einem Gasturbinen-Rotor',
     rotorBrenner: 'Engspaltbrenner in der Fuge eines Gasturbinen-Rotors',
-    schweissportal: 'MSG-Schweissportal von Flex-Control in einer Fertigungshalle',
+    rotorElblag: 'Gasturbinen-Rotor mit zwei Lichtbögen beim TIG-Engspaltschweissen',
     demoturm: 'Demoturm mit Rohrleitungen, Ventilen und Behältern',
     spsVorher: 'Steuerungsschrank vor dem Umbau mit alter Omron-SPS und dichter Verdrahtung',
     spsNachher: 'Derselbe Steuerungsschrank nach dem Umbau mit Siemens-Steuerung',
@@ -297,9 +297,9 @@ const de: Content = {
         { title: 'TIG-Engspaltschweissbrenner', aka: 'Narrow Gap TIG welding torch', text: 'Eigene Herstellung von TIG-Engspaltbrennern für das Rotorschweissen von Gasturbinen.' },
       ],
       gallery: [
-        { clip: 'rotorschweissen', size: 'tall', caption: 'TIG-Engspaltschweissen eines Gasturbinen-Rotors' },
-        { pic: 'schweissportal', size: 'wide', caption: 'MSG-Schweissportal für den Fahrzeugbau' },
-        { pic: 'rotorBrenner', size: 'narrow', caption: 'Engspaltbrenner am Rotor' },
+        { clip: 'rotorschweissen', size: 'third', caption: 'Unser Team beim Rotorschweissen' },
+        { pic: 'rotorElblag', size: 'third', caption: 'Gasturbinen-Rotor beim TIG-Engspaltschweissen' },
+        { pic: 'rotorBrenner', size: 'medium', caption: 'Engspaltbrenner in der Schweissfuge' },
         { clip: 'lasersensor', size: 'medium', caption: 'Laser-Nahtführung am Schweissportal' },
       ],
       feature: {
@@ -440,7 +440,7 @@ const en: Content = {
     engspaltbrenner: 'Four narrow gap TIG welding torches of our own manufacture',
     rotorZweiBrenner: 'Two narrow gap torches welding a gas turbine rotor at the same time',
     rotorBrenner: 'Narrow gap torch in the groove of a gas turbine rotor',
-    schweissportal: 'Flex-Control MAG welding gantry in a production hall',
+    rotorElblag: 'Gas turbine rotor with two arcs during narrow gap TIG welding',
     demoturm: 'Demonstration tower with pipework, valves and tanks',
     spsVorher: 'Control cabinet before the upgrade, with the old Omron PLC and dense wiring',
     spsNachher: 'The same control cabinet after the upgrade, with a Siemens control system',
@@ -559,9 +559,9 @@ const en: Content = {
         { title: 'Narrow gap TIG welding torch', aka: 'TIG-Engspaltschweissbrenner', text: 'Our own narrow gap TIG torches for gas turbine rotor welding.' },
       ],
       gallery: [
-        { clip: 'rotorschweissen', size: 'tall', caption: 'Narrow gap TIG welding of a gas turbine rotor' },
-        { pic: 'schweissportal', size: 'wide', caption: 'MAG welding gantry for vehicle construction' },
-        { pic: 'rotorBrenner', size: 'narrow', caption: 'Narrow gap torch at the rotor' },
+        { clip: 'rotorschweissen', size: 'third', caption: 'Our team welding a rotor' },
+        { pic: 'rotorElblag', size: 'third', caption: 'Gas turbine rotor during narrow gap TIG welding' },
+        { pic: 'rotorBrenner', size: 'medium', caption: 'Narrow gap torch in the weld groove' },
         { clip: 'lasersensor', size: 'medium', caption: 'Laser seam tracking on a welding gantry' },
       ],
       feature: {

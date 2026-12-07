@@ -114,6 +114,7 @@ const tileSize: Record<GalleryItem['size'], string> = {
   narrow: 'aspect-[4/3] md:aspect-auto md:col-span-3',
   medium: 'aspect-[4/3] md:aspect-auto md:col-span-4',
   half: 'aspect-[4/3] md:aspect-auto md:col-span-6 md:row-span-2',
+  third: 'aspect-[3/4] md:aspect-auto md:col-span-4 md:row-span-2',
 }
 
 /** Mosaic of the client's own photos and footage, captions laid over the bottom edge. */

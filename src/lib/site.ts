@@ -18,7 +18,7 @@ export const pictures = {
   engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
   rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1600, height: 1200, focus: '50% 42%' },
   rotorBrenner: { src: '/media/rotor-brenner.webp', width: 1100, height: 1467, focus: '30% 55%' },
-  schweissportal: { src: '/media/schweissportal.webp', width: 1600, height: 1200, focus: '45% 50%' },
+  rotorElblag: { src: '/media/rotor-elblag.webp', width: 1100, height: 1467, focus: '50% 45%' },
   /** Retrofit, same cabinet: the old Omron PLC (the client's photo is only 360 px) and the new Siemens */
   spsVorher: { src: '/media/sps-vorher.webp', width: 360, height: 480, focus: '50% 40%' },
   spsNachher: { src: '/media/sps-nachher.webp', width: 900, height: 1200, focus: '50% 40%' },
@@ -51,7 +51,7 @@ export const torchCad = { src: '/media/engspaltbrenner-cad.webp', width: 1600, h
 /**
  * Reference customers on the about page, shown with logo but without a link (client's brief).
  * Only customers who agreed in writing (mails in the client's WeTransfer of 01.12.2026).
- * Stadler and Läderach are still pending: add them here once they say yes.
+ * Add further customers only once the client has their written approval.
  * h = logo height in px on the tile, so wide and compact logos look equally heavy.
  */
 export const references = [
