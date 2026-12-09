@@ -358,7 +358,7 @@ const de: Content = {
     title: 'Seit 1991 im Steuerungsbau.',
     lead: 'Von der Flex-Control in Wollerau zur Porzi Tech GmbH in Pfäffikon SZ.',
     name: 'Fabio Porzi',
-    role: 'Geschäftsführer, Porzi Tech GmbH',
+    role: 'Inhaber und Geschäftsführer, Porzi Tech GmbH',
     photoPending: 'Foto folgt',
     paragraphs: [
       'Bereits 1991 gründete Fabio Porzi das Unternehmen Flex-Control in Wollerau SZ, spezialisiert auf Steuerungsbau und Software-Erstellung. Während fast 30 Jahren baute er ein tiefes Fachwissen auf und betreute zahlreiche Industriekunden aus verschiedensten Branchen.',
@@ -620,7 +620,7 @@ const en: Content = {
     title: 'Control engineering since 1991.',
     lead: 'From Flex-Control in Wollerau to Porzi Tech GmbH in Pfäffikon SZ.',
     name: 'Fabio Porzi',
-    role: 'Managing Director, Porzi Tech GmbH',
+    role: 'Owner and Managing Director, Porzi Tech GmbH',
     photoPending: 'Photo to follow',
     paragraphs: [
       'Fabio Porzi founded Flex-Control in Wollerau SZ back in 1991, specialising in control panel building and software development. Over almost 30 years he built up deep expertise and looked after numerous industrial customers from a wide range of sectors.',

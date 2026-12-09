@@ -30,7 +30,7 @@ export default function Impressum() {
         <PageHeader overline="Legal notice" title="Legal notice" />
         <LegalContent>
           <LegalBlock title="Company">{address}</LegalBlock>
-          <LegalBlock title="Represented by"><p>Fabio Porzi, Managing Director</p></LegalBlock>
+          <LegalBlock title="Represented by"><p>Fabio Porzi, Owner and Managing Director</p></LegalBlock>
           <LegalBlock title="Contact"><p>Phone: {phone}<br />Email: {email}</p></LegalBlock>
           <LegalBlock title="Commercial register">
             <p>Registered in the commercial register of the Canton of Schwyz<br />UID: {contact.uid}<br />Registered office: Freienbach SZ</p>
@@ -60,7 +60,7 @@ export default function Impressum() {
       <PageHeader overline="Impressum" title="Impressum" />
       <LegalContent>
         <LegalBlock title="Angaben gemäss Art. 3 UWG">{address}</LegalBlock>
-        <LegalBlock title="Vertreten durch"><p>Fabio Porzi, Geschäftsführer</p></LegalBlock>
+        <LegalBlock title="Vertreten durch"><p>Fabio Porzi, Inhaber und Geschäftsführer</p></LegalBlock>
         <LegalBlock title="Kontakt"><p>Telefon: {phone}<br />E-Mail: {email}</p></LegalBlock>
         <LegalBlock title="Handelsregister">
           <p>Eingetragen im Handelsregister des Kantons Schwyz<br />UID: {contact.uid}<br />Sitz: Freienbach SZ</p>
