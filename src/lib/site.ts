@@ -16,9 +16,10 @@ export const pictures = {
   bedienpanel: { src: '/media/bedienpanel.webp', width: 1200, height: 1600, focus: '45% 32%' },
   engspaltNah: { src: '/media/engspalt-nahaufnahme.webp', width: 1300, height: 975, focus: '55% 45%' },
   engspaltbrenner: { src: '/media/engspaltbrenner.webp', width: 1400, height: 1050, focus: '50% 40%' },
-  rotorZweiBrenner: { src: '/media/rotor-zwei-brenner.webp', width: 1600, height: 1200, focus: '50% 42%' },
+  rotorLichtboegen: { src: '/media/rotor-lichtboegen.webp', width: 1400, height: 875, focus: '50% 50%' },
   rotorBrenner: { src: '/media/rotor-brenner.webp', width: 1100, height: 1467, focus: '30% 55%' },
-  rotorElblag: { src: '/media/rotor-elblag.webp', width: 1100, height: 1467, focus: '50% 45%' },
+  /** Rotor with two arcs, cropped so that nobody is in the frame: 3:4 for tall tiles, 16:10 for the torch story */
+  rotorHoch: { src: '/media/rotor-hoch.webp', width: 1100, height: 1467, focus: '50% 50%' },
   /** Retrofit, same cabinet: the old Omron PLC (the client's photo is only 360 px) and the new Siemens */
   spsVorher: { src: '/media/sps-vorher.webp', width: 360, height: 480, focus: '50% 40%' },
   spsNachher: { src: '/media/sps-nachher.webp', width: 900, height: 1200, focus: '50% 40%' },
@@ -38,9 +39,9 @@ export interface Clip {
 /** Short muted loops from Porzi Tech's own footage (WeTransfer, 26.11.2026). */
 export const clips = {
   /** Home hero: rotor welding, a technician with the Porzi Tech logo on his back (centred stretch, played forward and back) */
-  heroRotor: { webm: '/media/hero-rotor.webm', mp4: '/media/hero-rotor.mp4', poster: '/media/hero-rotor-poster.webp', width: 770, height: 660 },
+  heroRotor: { webm: '/media/hero-schweissen.webm', mp4: '/media/hero-schweissen.mp4', poster: '/media/hero-schweissen-poster.webp', width: 770, height: 660 },
   /** Narrow gap TIG welding of a gas turbine rotor, team in Porzi Tech jackets, portrait */
-  rotorschweissen: { webm: '/media/rotorschweissen.webm', mp4: '/media/rotorschweissen.mp4', poster: '/media/rotorschweissen-poster.webp', width: 960, height: 1200 },
+  rotorschweissen: { webm: '/media/schweisskontrolle.webm', mp4: '/media/schweisskontrolle.mp4', poster: '/media/schweisskontrolle-poster.webp', width: 880, height: 1100 },
   /** Laser seam tracking sensor running along a seam on a welding gantry, portrait */
   lasersensor: { webm: '/media/lasersensor.webm', mp4: '/media/lasersensor.mp4', poster: '/media/lasersensor-poster.webp', width: 900, height: 1200 },
 } satisfies Record<string, Clip>

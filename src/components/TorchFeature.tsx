@@ -132,7 +132,7 @@ export function TorchFeature({ f }: { f: Feature }) {
 
         <div className="mt-[clamp(3rem,2rem+3vw,5rem)] grid-12 gap-y-14">
           <Photo pic="engspaltbrenner" n={2} title={build.title} text={build.text} delay={0} />
-          <Photo pic="rotorZweiBrenner" n={3} title={use.title} text={use.text} delay={1} />
+          <Photo pic="rotorLichtboegen" n={3} title={use.title} text={use.text} delay={1} />
         </div>
       </div>
     </section>
