@@ -1,0 +1,30 @@
+
+/* ── WordPress: plain text blocks (legal pages and anything Fabio adds) ─────── */
+.richtext h2 {
+  border-top: 2px solid var(--color-ink);
+  padding-top: 1.25rem;
+  margin: 3rem 0 1rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+}
+.richtext > :first-child { margin-top: 0; }
+.richtext h3 { margin: 2rem 0 0.75rem; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.015em; }
+.richtext :is(p, ul, ol, table, figure) { margin-top: 1rem; color: var(--color-ink-soft); }
+.richtext :is(h2, h3) + * { margin-top: 0; }
+.richtext :is(ul, ol) { padding-left: 1.25rem; }
+.richtext ul { list-style: disc; }
+.richtext ol { list-style: decimal; }
+.richtext :is(td, th) { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent); padding: 0.6rem 1rem 0.6rem 0; text-align: left; }
+.richtext a {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.22em;
+}
+.richtext a:hover { text-decoration-color: currentColor; }
+
+/* Logos directly below the portrait belong to the same section */
+.pt-person:has(+ .pt-references) { padding-bottom: 0; }
+
+/* A logged-in admin's toolbar covers the first 32 px */
+.admin-bar .sr-only-focusable { top: 44px; }
+

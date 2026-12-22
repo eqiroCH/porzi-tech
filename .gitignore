@@ -29,3 +29,4 @@ dist-ssr
 # Client source files (logos, brief): kept locally, not in the repo
 /Webseite Logo/
 /Webseiten Anpassung*.docx
+wordpress/dist
